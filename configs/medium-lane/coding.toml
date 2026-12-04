@@ -1,0 +1,101 @@
+# Medium-lane baseline — the coding suite on one OpenAI-compatible endpoint.
+#
+# Tool: `gbench --evals-only --evals lcb bigcodebench`. This is the RUNBOOK's
+# preferred coding path (docs/RUNBOOK.md step 4b): plain lm-eval
+# `humaneval`/`mbpp` score ~0 on chat-served models because the upstream
+# extractor grabs the echoed prompt instead of the fenced code block (trap 1).
+# The MBPP variant is a separate registry-selected campaign in
+# ../lm-eval/coding.toml — use it only when the gbench evals are unavailable.
+#
+# These evals EXECUTE model-generated code. Read ../../SECURITY.md before
+# running outside a sandbox.
+#
+# Each cell is a **consecutive pair** (verdict-policy Gate 2): REP 1 and REP 2
+# back to back, and a pair that diverges past the threshold is discarded, not
+# averaged.
+#
+# $GPU_BASE_URL / $STUDIO_BASE_URL carry each endpoint's /v1 root. No
+# hostname, IP, or key is committed in this file.
+
+[matrix]
+evals = ["lcb", "bigcodebench"]
+repeats = 2
+
+# GPU endpoint — llama.cpp on an RTX PRO 6000.
+[run.gpu]
+command = """
+for REP in 1 2; do
+  gbench \
+    --remote-endpoint $GPU_BASE_URL \
+    --models $MODEL_ID \
+    --served-model-id $MODEL \
+    --tokenizer $MODEL_ID \
+    --evals-only \
+    --evals lcb bigcodebench \
+    --eval-concurrency $NUM_CONCURRENT \
+    --max-output-tokens $MAX_OUTPUT_TOKENS \
+    --results-dir run-output/gbench_${MODEL_SLUG}_gpu_coding_r${REP}
+done
+"""
+
+# Studio endpoint — oMLX on a Mac Studio M4 Max 128 GB.
+[run.studio]
+command = """
+for REP in 1 2; do
+  gbench \
+    --remote-endpoint $STUDIO_BASE_URL \
+    --models $MODEL_ID \
+    --served-model-id $MODEL \
+    --tokenizer $MODEL_ID \
+    --evals-only \
+    --evals lcb bigcodebench \
+    --eval-concurrency $NUM_CONCURRENT \
+    --max-output-tokens $MAX_OUTPUT_TOKENS \
+    --results-dir run-output/gbench_${MODEL_SLUG}_studio_coding_r${REP}
+done
+"""
+
+# One eval, a handful of items — minutes, not hours. Run it first to prove the
+# endpoint serves the tokenizer and the code blocks survive the round trip.
+[run.smoke]
+command = """
+gbench \
+  --remote-endpoint $GPU_BASE_URL \
+  --models $MODEL_ID \
+  --served-model-id $MODEL \
+  --tokenizer $MODEL_ID \
+  --evals-only \
+  --evals lcb \
+  --eval-concurrency 1 \
+  --max-output-tokens 4096 \
+  --results-dir run-output/gbench_${MODEL_SLUG}_coding_smoke
+"""
+
+# Dry-run first (add --dry-run). Publish BOTH halves of the pair, then judge
+# them together. The gbench converter emits one row per eval with the `accuracy`
+# metric; the sampling that produced them is declared as tags.
+[publish.gpu]
+command = """
+mlx-bench-publish run-output/gbench_${MODEL_SLUG}_gpu_coding_r${REP}/summary.json \
+  --kind gbench --suite coding --model $MODEL \
+  --env-class $ENV_CLASS --concurrency $NUM_CONCURRENT \
+  --serving-stack llama.cpp --serving-model $MODEL \
+  --engine-version $GPU_ENGINE_VERSION --engine-build $GPU_ENGINE_BUILD \
+  --model-revision $GPU_MODEL_REVISION \
+  --tag context_len=$CONTEXT_LEN \
+  --tag temperature=$TEMPERATURE --tag top_p=$TOP_P --tag top_k=$TOP_K \
+  --published-metadata run-output/published-metadata.json --dry-run
+"""
+
+[publish.studio]
+command = """
+mlx-bench-publish run-output/gbench_${MODEL_SLUG}_studio_coding_r${REP}/summary.json \
+  --kind gbench --suite coding --model $MODEL \
+  --env-class $ENV_CLASS --concurrency $NUM_CONCURRENT \
+  --serving-stack omlx --serving-model $MODEL \
+  --engine-version $STUDIO_ENGINE_VERSION \
+  --model-revision $STUDIO_MODEL_REVISION \
+  --tag context_len=$CONTEXT_LEN \
+  --tag temperature=$TEMPERATURE --tag top_p=$TOP_P --tag top_k=$TOP_K \
+  --published-metadata run-output/published-metadata.json --dry-run
+"""

@@ -142,6 +142,11 @@ Run against the served endpoint. Timings are **one** 30B-A3B-class run — each
 suite runs as a **replicated pair** (×2) in **both** environment classes, so
 budget ~**4×**; discard + re-run a diverging pair.
 
+Ready-made runbooks for all five suites, with the endpoint URL and API key
+taken from environment variables, are in
+[`../configs/medium-lane/`](../configs/medium-lane/) — one file per suite,
+each covering a GPU endpoint and a Mac Studio endpoint.
+
 ### 4a. Throughput (`--kind vllm|throughput-probe|guidellm --suite throughput`)
 
 - **Running server** — vllm `benchmark_serving` ([config](../configs/vllm/benchmark_serving.toml)).

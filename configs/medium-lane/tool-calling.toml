@@ -1,0 +1,118 @@
+# Medium-lane baseline — the agentic tool-calling suite on one
+# OpenAI-compatible endpoint.
+#
+# Tool: `harness/agentic/run.py`, the in-repo runner (see
+# ../../docs/agentic.md). It targets any OpenAI-compatible `/v1` endpoint and
+# needs nothing server-side, so a row measured here is portable across
+# llama.cpp and oMLX. Convert with `--kind agentic --suite tool-calling`.
+#
+# The full matrix runs: concurrency 1 and 4, thinking ON and OFF, small and
+# large context, streaming and non-streaming, plus the 20-round multi-turn
+# track. Both thinking tracks are mandatory (trap 5) and the multi-turn track
+# is the primary quant discriminator — single-shot validity is not a passing
+# verdict. Judge at the pass gate: concurrency 4, thinking ON, large context,
+# both transports.
+#
+# Sampling parity (trap 6): `--temperature` is set explicitly to the served
+# model's card value, because the runner's own default is 0.0 and a bench run
+# at a different temperature than production is not the same measurement.
+#
+# Each cell is a **consecutive pair** (verdict-policy Gate 2): REP 1 and REP 2
+# back to back, and a pair that diverges past the threshold is discarded, not
+# averaged.
+#
+# $GPU_BASE_URL / $STUDIO_BASE_URL carry each endpoint's /v1 root. The key
+# arrives as the NAME of a variable — the runner never accepts a literal key
+# on the command line. No hostname, IP, or key is committed here.
+
+[matrix]
+concurrency = [1, 4]
+thinking = ["on", "off"]
+context = ["small", "large"]
+stream = ["stream", "nostream"]
+repeats = 10
+multiturn_rounds = 20
+replicated_pairs = 2
+
+# GPU endpoint — llama.cpp on an RTX PRO 6000.
+[run.gpu]
+command = """
+for REP in 1 2; do
+  uv run harness/agentic/run.py \
+    --base-url $GPU_BASE_URL \
+    --api-key-env OPENAI_API_KEY \
+    --model $MODEL \
+    --temperature $TEMPERATURE \
+    --thinking on,off \
+    --concurrency 1,4 \
+    --context small,large \
+    --stream stream,nostream \
+    --repeats 10 \
+    --multiturn-rounds 20 \
+    --output run-output/agentic_${MODEL_SLUG}_gpu_r${REP}.json
+done
+"""
+
+# Studio endpoint — oMLX on a Mac Studio M4 Max 128 GB.
+[run.studio]
+command = """
+for REP in 1 2; do
+  uv run harness/agentic/run.py \
+    --base-url $STUDIO_BASE_URL \
+    --api-key-env OPENAI_API_KEY \
+    --model $MODEL \
+    --temperature $TEMPERATURE \
+    --thinking on,off \
+    --concurrency 1,4 \
+    --context small,large \
+    --stream stream,nostream \
+    --repeats 10 \
+    --multiturn-rounds 20 \
+    --output run-output/agentic_${MODEL_SLUG}_studio_r${REP}.json
+done
+"""
+
+# Minutes, not the pair: the goal-gate cell only, no multi-turn track. Run it
+# first to prove the serving stack parses tool calls instead of echoing them —
+# a mismatched tool-call parser looks like a broken model.
+[run.smoke]
+command = """
+uv run harness/agentic/run.py \
+  --base-url $GPU_BASE_URL \
+  --api-key-env OPENAI_API_KEY \
+  --model $MODEL \
+  --temperature $TEMPERATURE \
+  --cells conc4_think-on_ctx-large_stream \
+  --repeats 3
+"""
+
+# Dry-run first (add --dry-run). Publish BOTH halves of the pair, then judge
+# them together. Add --dedicated to the run command when the endpoint served
+# nothing else while the arm ran: the harness cannot see what else was on the
+# box, so the flag is declared, and runs are comparable only within one value
+# of it.
+[publish.gpu]
+command = """
+mlx-bench-publish run-output/agentic_${MODEL_SLUG}_gpu_r${REP}.json \
+  --kind agentic --suite tool-calling --model $MODEL \
+  --env-class $ENV_CLASS \
+  --serving-stack llama.cpp --serving-model $MODEL \
+  --engine-version $GPU_ENGINE_VERSION --engine-build $GPU_ENGINE_BUILD \
+  --model-revision $GPU_MODEL_REVISION \
+  --tag context_len=$CONTEXT_LEN \
+  --tag temperature=$TEMPERATURE --tag top_p=$TOP_P --tag top_k=$TOP_K \
+  --published-metadata run-output/published-metadata.json --dry-run
+"""
+
+[publish.studio]
+command = """
+mlx-bench-publish run-output/agentic_${MODEL_SLUG}_studio_r${REP}.json \
+  --kind agentic --suite tool-calling --model $MODEL \
+  --env-class $ENV_CLASS \
+  --serving-stack omlx --serving-model $MODEL \
+  --engine-version $STUDIO_ENGINE_VERSION \
+  --model-revision $STUDIO_MODEL_REVISION \
+  --tag context_len=$CONTEXT_LEN \
+  --tag temperature=$TEMPERATURE --tag top_p=$TOP_P --tag top_k=$TOP_K \
+  --published-metadata run-output/published-metadata.json --dry-run
+"""

@@ -46,6 +46,14 @@ configs/
 │   ├── vlm-native.toml       # native mlx-vlm gbench serving envelope (MTP off)
 │   ├── vlm-native-mtp.toml   # native mlx-vlm gbench serving envelope (MTP on)
 │   └── vllm-mlx.toml         # vllm-mlx gbench serving envelope
+├── medium-lane/              # medium-lane baseline campaign across two
+│   │                         # OpenAI-compatible endpoints; see
+│   │                         # medium-lane/README.md
+│   ├── throughput.toml       # gbench serving throughput, concurrency 1 and 8
+│   ├── coding.toml           # gbench lcb + bigcodebench capability evals
+│   ├── math-hard.toml        # lm-eval minerva_math500
+│   ├── reasoning.toml        # lm-eval gsm8k
+│   └── tool-calling.toml     # in-repo runner: harness/agentic/run.py
 ├── nvidia/                   # NVIDIA/CUDA campaign; see "NVIDIA hosts" below
 │   ├── throughput.toml       # closed/open-loop serving runs; see
 │   │                         # docs/nvidia-campaign.md
@@ -146,6 +154,16 @@ consumer captures and fetches them as supplemental files.
 ## NVIDIA hosts (`configs/nvidia/`)
 
 Runbooks for a vLLM serving host with an NVIDIA GPU: [`nvidia/README.md`](nvidia/README.md).
+
+## Medium-lane baseline (`configs/medium-lane/`)
+
+Runbooks for the medium-lane primary — the baseline a host role points at —
+measured on two OpenAI-compatible endpoints, a GPU host and a Mac Studio:
+[`medium-lane/README.md`](medium-lane/README.md). Like the NVIDIA runbooks,
+these carry the upstream command and the publish step as shell commands with
+`$ENV_VAR` placeholders, and they name no hostname, IP, or key. The baseline
+is named by **role**, never by model version, so a baseline swap leaves every
+file here valid.
 
 ## Local vs cloud execution
 

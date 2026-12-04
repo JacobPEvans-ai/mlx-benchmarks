@@ -88,6 +88,13 @@ suites are wired to which tool.
 Campaign runbooks, envelope fields, baseline suites, and the relaxed verdict
 gate are described in [`docs/nvidia-campaign.md`](docs/nvidia-campaign.md).
 
+## Medium-lane campaign
+
+Ready-made runbooks for the five standard suites against two
+OpenAI-compatible endpoints — a GPU host and a Mac Studio — are in
+[`configs/medium-lane/`](configs/medium-lane/). The baseline is named by
+**role**, not by model version, so a baseline swap leaves every config valid.
+
 ## Benchmarking playbook
 
 To benchmark **any** model on either Apple Silicon host, follow
