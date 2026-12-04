@@ -87,7 +87,7 @@ export PARALLEL_SLOTS="16"      # the endpoint's parallel-slot count
 | `$STUDIO_BASE_URL` | Studio endpoint `/v1` root. |
 | `$OPENAI_API_KEY` | Name of the variable holding the key. |
 | `$ENV_CLASS` | `isolated` or `under-load` — a final verdict needs both. |
-| `$NUM_CONCURRENT` | Client concurrency. Cap it at the endpoint's in-flight limit or lm-eval dies on a 429 burst ([trap 11](../../docs/benchmark-traps.md#trap-11-concurrency-cascade-masquerades-as-a-serving-failure)). |
+| `$NUM_CONCURRENT` | Client concurrency. Cap it at the endpoint's in-flight limit or lm-eval dies on a 429 burst ([trap 11](../../docs/benchmark-traps.md)). |
 | `$CONTEXT_LEN` | The server's configured window, in tokens. Tagged as `context_len`; never the prompt length. |
 | `$PROMPT_TOKENS` | Prompt length of the throughput cells. Must fit `$CONTEXT_LEN`. |
 | `$CARD_SAMPLING` | Model-card sampling, passed to lm-eval's `gen_kwargs`. |
@@ -97,13 +97,9 @@ export PARALLEL_SLOTS="16"      # the endpoint's parallel-slot count
 | `$MTP` | MTP arm in force for the run: `on` or `off`. Declared, not probed. |
 | `$DRAFT_DEPTH` | MTP draft depth in tokens. |
 | `$PARALLEL_SLOTS` | The endpoint's parallel-slot count. |
-| `$GPU_MODEL_REVISION` / `$STUDIO_MODEL_REVISION` | 40-hex Hub revision of the artifact each endpoint serves. They differ: the two endpoints serve different builds of the same role. |
+| `$GPU_MODEL_REVISION` / `$STUDIO_MODEL_REVISION` | 40-hex Hub revision of the artifact each endpoint serves; the two serve different builds of the role. |
 | `$GPU_ENGINE_VERSION` / `$GPU_ENGINE_BUILD` | llama.cpp release and its build tag. |
 | `$STUDIO_ENGINE_VERSION` | oMLX release. |
-
-Server settings are **declared at publish, never probed**: MTP arm, draft
-depth, slot count and the served window are tags on the row, the same way the
-NVIDIA campaign declares `prefix_caching=disabled`.
 
 ## Sampling parity
 
