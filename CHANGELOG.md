@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.79.1](https://github.com/JacobPEvans-ai/mlx-benchmarks/compare/v0.79.0...v0.79.1) (2026-12-04)
+
+
+### Documentation
+
+* **configs:** name the baseline by role instead of by model version ([#550](https://github.com/JacobPEvans-ai/mlx-benchmarks/issues/550)) ([f607dc7](https://github.com/JacobPEvans-ai/mlx-benchmarks/commit/f607dc74a2e2bb11637ca87b9cf865e6760f9786))
+
 ## [0.79.0](https://github.com/JacobPEvans-ai/mlx-benchmarks/compare/v0.78.0...v0.79.0) (2026-11-26)
 
 
