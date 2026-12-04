@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.80.0](https://github.com/JacobPEvans-ai/mlx-benchmarks/compare/v0.79.1...v0.80.0) (2026-12-04)
+
+
+### Features
+
+* **agent:** qwen-code run j-e73b9855a306fbf0 ([6e53a55](https://github.com/JacobPEvans-ai/mlx-benchmarks/commit/6e53a55c09e419908e33a7f7682d4b367f571c4b))
+* **configs:** add Qwen4-35B-A3B GPU and Studio suite configs ([#554](https://github.com/JacobPEvans-ai/mlx-benchmarks/issues/554)) ([237ddb6](https://github.com/JacobPEvans-ai/mlx-benchmarks/commit/237ddb6be9aa7c4cf5877ae2468de73e0cdd5e1c))
+
+
+### Documentation
+
+* **configs:** name the baseline by role instead of by model version ([#552](https://github.com/JacobPEvans-ai/mlx-benchmarks/issues/552)) ([6e53a55](https://github.com/JacobPEvans-ai/mlx-benchmarks/commit/6e53a55c09e419908e33a7f7682d4b367f571c4b))
+
 ## [0.79.1](https://github.com/JacobPEvans-ai/mlx-benchmarks/compare/v0.79.0...v0.79.1) (2026-12-04)
 
 
