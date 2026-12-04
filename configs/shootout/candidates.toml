@@ -6,6 +6,7 @@
 #
 # Physical model ids live here (and in the nix-ai catalog) — never in a nix
 # module option or option example, which a CI check rejects.
+# Baseline (current primary) selection for a host role follows the role map — https://github.com/jpe-ansible/homelab-contracts/blob/main/ansible/roles/llm_roles/files/model-roles.json — not this file.
 #
 # weight_gb is the MEASURED sum of every *.safetensors blob in the HF repo,
 # queried 2026-07-24 via the public metadata API:
