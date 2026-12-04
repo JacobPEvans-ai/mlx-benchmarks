@@ -1,0 +1,101 @@
+# Medium-lane baseline — the reasoning suite on one OpenAI-compatible endpoint.
+#
+# Tool: lm-eval, task `gsm8k` (the registry-selected campaign in
+# ../lm-eval/reasoning.toml). 5-shot, chat template applied, few-shot turns
+# rendered as real turns — the same shape the registry campaign runs.
+#
+# Each cell is a **consecutive pair** (verdict-policy Gate 2): REP 1 and REP 2
+# back to back, and a pair that diverges past the threshold is discarded, not
+# averaged. lm-eval writes `<output_path>/<model>/results_*.json`, so each half
+# of the pair lands in its own directory.
+#
+# $GPU_BASE_URL / $STUDIO_BASE_URL carry each endpoint's /v1 root; lm-eval
+# wants the chat path appended. No hostname, IP, or key is committed here.
+
+[matrix]
+tasks = ["gsm8k"]
+num_fewshot = 5
+limit = 100
+repeats = 2
+
+# GPU endpoint — llama.cpp on an RTX PRO 6000.
+[run.gpu]
+command = """
+for REP in 1 2; do
+  lm_eval --model local-chat-completions \
+    --model_args "base_url=$GPU_BASE_URL/chat/completions,model=$MODEL,tokenizer=$MODEL_ID,max_length=$CONTEXT_LEN,num_concurrent=$NUM_CONCURRENT,timeout=3600" \
+    --tasks gsm8k \
+    --batch_size 1 \
+    --num_fewshot 5 \
+    --limit 100 \
+    --apply_chat_template \
+    --fewshot_as_multiturn \
+    --gen_kwargs "max_gen_toks=$MAX_GEN_TOKS,$CARD_SAMPLING" \
+    --log_samples \
+    --output_path ./run-output/$MODEL_SLUG/reasoning_gpu_r$REP
+done
+"""
+
+# Studio endpoint — oMLX on a Mac Studio M4 Max 128 GB.
+[run.studio]
+command = """
+for REP in 1 2; do
+  lm_eval --model local-chat-completions \
+    --model_args "base_url=$STUDIO_BASE_URL/chat/completions,model=$MODEL,tokenizer=$MODEL_ID,max_length=$CONTEXT_LEN,num_concurrent=$NUM_CONCURRENT,timeout=3600" \
+    --tasks gsm8k \
+    --batch_size 1 \
+    --num_fewshot 5 \
+    --limit 100 \
+    --apply_chat_template \
+    --fewshot_as_multiturn \
+    --gen_kwargs "max_gen_toks=$MAX_GEN_TOKS,$CARD_SAMPLING" \
+    --log_samples \
+    --output_path ./run-output/$MODEL_SLUG/reasoning_studio_r$REP
+done
+"""
+
+# Minutes, not the pair: a short slice that proves the endpoint serves the
+# chat template and that the score is finite rather than zero.
+[run.smoke]
+command = """
+lm_eval --model local-chat-completions \
+  --model_args "base_url=$GPU_BASE_URL/chat/completions,model=$MODEL,tokenizer=$MODEL_ID,max_length=$CONTEXT_LEN,num_concurrent=1,timeout=3600" \
+  --tasks gsm8k \
+  --batch_size 1 \
+  --num_fewshot 5 \
+  --limit 15 \
+  --apply_chat_template \
+  --fewshot_as_multiturn \
+  --gen_kwargs "max_gen_toks=$MAX_GEN_TOKS,$CARD_SAMPLING" \
+  --log_samples \
+  --output_path ./run-output/$MODEL_SLUG/reasoning_smoke
+"""
+
+# Dry-run first (add --dry-run). Publish BOTH halves of the pair, then judge
+# them together. $CONTEXT_LEN is the server's configured window (lm-eval's
+# max_length), never the prompt length.
+[publish.gpu]
+command = """
+mlx-bench-publish ./run-output/$MODEL_SLUG/reasoning_gpu_r$REP/*/results_*.json \
+  --kind lm-eval --suite reasoning --model $MODEL \
+  --env-class $ENV_CLASS --concurrency $NUM_CONCURRENT \
+  --serving-stack llama.cpp --serving-model $MODEL \
+  --engine-version $GPU_ENGINE_VERSION --engine-build $GPU_ENGINE_BUILD \
+  --model-revision $GPU_MODEL_REVISION \
+  --tag context_len=$CONTEXT_LEN \
+  --tag temperature=$TEMPERATURE --tag top_p=$TOP_P --tag top_k=$TOP_K \
+  --published-metadata run-output/published-metadata.json --dry-run
+"""
+
+[publish.studio]
+command = """
+mlx-bench-publish ./run-output/$MODEL_SLUG/reasoning_studio_r$REP/*/results_*.json \
+  --kind lm-eval --suite reasoning --model $MODEL \
+  --env-class $ENV_CLASS --concurrency $NUM_CONCURRENT \
+  --serving-stack omlx --serving-model $MODEL \
+  --engine-version $STUDIO_ENGINE_VERSION \
+  --model-revision $STUDIO_MODEL_REVISION \
+  --tag context_len=$CONTEXT_LEN \
+  --tag temperature=$TEMPERATURE --tag top_p=$TOP_P --tag top_k=$TOP_K \
+  --published-metadata run-output/published-metadata.json --dry-run
+"""
