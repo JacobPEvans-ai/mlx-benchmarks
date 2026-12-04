@@ -1,19 +1,27 @@
 # Model currency and architecture facts
 
-Updated 2026-10-07. `OLD` means a newer runnable architecture generation exists in
+Updated 2026-12-04. `OLD` means a newer runnable architecture generation exists in
 that model family. Artificial Analysis scores and version numbers alone do not
 set lifecycle. Per-run results stay in the ranking catalog and journals.
+
+The baseline — the current medium-lane primary on a host role — is not named
+here. Baseline selection follows the role map
+([homelab-contracts `model-roles.json`](https://github.com/jpe-ansible/homelab-contracts/blob/main/ansible/roles/llm_roles/files/model-roles.json));
+this document records per-model facts and lifecycle (`OLD`) records, so a model
+named below is a record, not the standing assignment for any role.
 
 Full source URLs for candidate models are in
 [`candidates.toml`](../configs/shootout/candidates.toml), in `facts_source` and
 `supersession_evidence`. Catalogued sizes are identified below; they do not
 claim a fresh local load unless stated.
 
-## Current Qwen successor
+## Qwen successor of record
 
-**Qwen3.8-Flash-Next** uses the experimental Qwen4 architecture. Qwen calls it
-an early preview of Qwen4. Released 2026-08-26; open weights; 176B by QwenLM
-components (125B transformer plus 51B n-gram), 180B in HF metadata, 6B active.
+**Qwen3.8-Flash-Next** is the newest Qwen generation on record in this
+document — the successor the `OLD` Qwen records below are measured against.
+It uses the experimental Qwen4 architecture. Qwen calls it an early preview of
+Qwen4. Released 2026-08-26; open weights; 176B by QwenLM components (125B
+transformer plus 51B n-gram), 180B in HF metadata, 6B active.
 The MLX-OptiQ 2-bit artifact is 80.8 GB on disk and has a documented coding
 run; it requires SSD streaming and `mlx-optiq>=0.5.14`. Qwen source records:
 [release](https://github.com/QwenLM/Qwen3.8/blob/main/README.md),
