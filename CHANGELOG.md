@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.83.0](https://github.com/JacobPEvans-ai/mlx-benchmarks/compare/v0.82.0...v0.83.0) (2026-12-05)
+
+
+### Features
+
+* **published:** add Qwen4-35B-A3B GPU suite pairs and throughput pairs ([#567](https://github.com/JacobPEvans-ai/mlx-benchmarks/issues/567)) ([833193a](https://github.com/JacobPEvans-ai/mlx-benchmarks/commit/833193a2f7f8cd6408bdcef65c09a094c972ddac))
+
+
+### Bug Fixes
+
+* **deps:** admit filelock 4.3.2 for its security fixes ([#565](https://github.com/JacobPEvans-ai/mlx-benchmarks/issues/565)) ([1cab36a](https://github.com/JacobPEvans-ai/mlx-benchmarks/commit/1cab36af341ad1f02f1b77e5c125527abfbecdd8))
+
 ## [0.82.0](https://github.com/JacobPEvans-ai/mlx-benchmarks/compare/v0.81.0...v0.82.0) (2026-12-05)
 
 
