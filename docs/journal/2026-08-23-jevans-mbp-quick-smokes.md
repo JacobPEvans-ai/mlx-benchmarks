@@ -26,7 +26,7 @@ task definition they were scored against.
 
 ## Session notes
 
-- A pi-coding-agent (screenpipe) held the 9B's single concurrency slot during
+- A pi-coding-agent (screenshot pipeline) held the 9B's single concurrency slot during
   early probes (HTTP 429); it cleared before the scored runs — zero recorded
   request errors in any kept shard.
 - Publish needed the fine-grained write token (`HF_WRITE_TOKEN`); the plain
