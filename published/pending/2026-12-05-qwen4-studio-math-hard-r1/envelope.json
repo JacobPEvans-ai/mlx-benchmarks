@@ -1,0 +1,128 @@
+{
+  "campaign_dimensions": {
+    "resource": {
+      "energy_j_per_output_token": null,
+      "power_avg_w": null,
+      "power_max_w": null,
+      "tokens_per_second_per_watt": null
+    },
+    "software": {
+      "engine": null,
+      "engine_build": null,
+      "engine_is_latest_stable": null,
+      "engine_latest_stable_at_run": null,
+      "engine_release_date": null,
+      "engine_version": null
+    }
+  },
+  "concurrency": 4,
+  "dimension_null_reasons": {
+    "resource.energy_j_per_output_token": "METRICS_URL_UNSET",
+    "resource.power_avg_w": "METRICS_URL_UNSET",
+    "resource.power_max_w": "METRICS_URL_UNSET",
+    "resource.tokens_per_second_per_watt": "METRICS_URL_UNSET",
+    "software.engine": "not_applicable",
+    "software.engine_build": "not_applicable",
+    "software.engine_is_latest_stable": "not_applicable",
+    "software.engine_latest_stable_at_run": "not_applicable",
+    "software.engine_release_date": "not_applicable",
+    "software.engine_version": "not_applicable"
+  },
+  "env_class": "under-load",
+  "errors": [],
+  "gen_kwargs": {
+    "max_gen_toks": 1024,
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.95
+  },
+  "git_sha": "ca877c7",
+  "model": "mlx-community/Qwen4-35B-A3B-oQ6e-mtp",
+  "model_revision": "4d0d781bd280aa98bddad170406e1837d10f01ce",
+  "results": [
+    {
+      "metric": "sample_len",
+      "name": "minerva_math500",
+      "output_tokens_mean": null,
+      "output_tokens_median": null,
+      "output_tokens_p90": null,
+      "reasoning_arm": "unstated",
+      "reasoning_tokens_mean": null,
+      "tags": {
+        "lm_eval_key": "sample_len",
+        "max_gen_toks": "1024",
+        "measured_at": "backend-loopback",
+        "output_tokens_unavailable_reason": "sample_token_count_unavailable",
+        "reasoning_tokens_unavailable_reason": "reasoning_usage_missing",
+        "tokens_per_correct_unavailable_reason": "output_tokens_unavailable",
+        "total_eval_time_s": "1398.708531833021",
+        "truncation_rate_unavailable_reason": "max_gen_toks_and_finish_reason_missing"
+      },
+      "tokens_per_correct": null,
+      "truncation_rate": null,
+      "unit": "ratio",
+      "value": 500.0
+    },
+    {
+      "metric": "exact_match_none",
+      "name": "minerva_math500",
+      "output_tokens_mean": null,
+      "output_tokens_median": null,
+      "output_tokens_p90": null,
+      "reasoning_arm": "unstated",
+      "reasoning_tokens_mean": null,
+      "tags": {
+        "lm_eval_key": "exact_match,none",
+        "max_gen_toks": "1024",
+        "measured_at": "backend-loopback",
+        "output_tokens_unavailable_reason": "sample_token_count_unavailable",
+        "reasoning_tokens_unavailable_reason": "reasoning_usage_missing",
+        "tokens_per_correct_unavailable_reason": "output_tokens_unavailable",
+        "total_eval_time_s": "1398.708531833021",
+        "truncation_rate_unavailable_reason": "max_gen_toks_and_finish_reason_missing"
+      },
+      "tokens_per_correct": null,
+      "truncation_rate": null,
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "metric": "math_verify_none",
+      "name": "minerva_math500",
+      "output_tokens_mean": null,
+      "output_tokens_median": null,
+      "output_tokens_p90": null,
+      "reasoning_arm": "unstated",
+      "reasoning_tokens_mean": null,
+      "tags": {
+        "lm_eval_key": "math_verify,none",
+        "max_gen_toks": "1024",
+        "measured_at": "backend-loopback",
+        "output_tokens_unavailable_reason": "sample_token_count_unavailable",
+        "reasoning_tokens_unavailable_reason": "reasoning_usage_missing",
+        "tokens_per_correct_unavailable_reason": "output_tokens_unavailable",
+        "total_eval_time_s": "1398.708531833021",
+        "truncation_rate_unavailable_reason": "max_gen_toks_and_finish_reason_missing"
+      },
+      "tokens_per_correct": null,
+      "truncation_rate": null,
+      "unit": "ratio",
+      "value": 0.78
+    }
+  ],
+  "schema_version": "1",
+  "serving": {
+    "served_model": "mlx-community--Qwen4-35B-A3B-oQ6e-mtp",
+    "stack": "omlx"
+  },
+  "suite": "math-hard",
+  "system": {
+    "chip": "Apple M4 Max",
+    "kernel": "27.2.0",
+    "memory_gb": 128,
+    "os": "macOS 27.2.1",
+    "python_version": "3.14.6"
+  },
+  "timestamp": "2026-12-05T09:51:18Z",
+  "trigger": "local"
+}
