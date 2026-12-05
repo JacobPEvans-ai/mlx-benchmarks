@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.81.0](https://github.com/JacobPEvans-ai/mlx-benchmarks/compare/v0.80.0...v0.81.0) (2026-12-05)
+
+
+### Features
+
+* **published:** add Qwen4-35B-A3B Studio under-load suite pairs ([#560](https://github.com/JacobPEvans-ai/mlx-benchmarks/issues/560)) ([6046123](https://github.com/JacobPEvans-ai/mlx-benchmarks/commit/60461231f17c824b529fb494877c47b1d83f6c44))
+
+
+### Documentation
+
+* use generic wording for a client workload ([8408746](https://github.com/JacobPEvans-ai/mlx-benchmarks/commit/8408746870775db9907016263d4da24bac3db441))
+* use generic wording for a client workload ([#556](https://github.com/JacobPEvans-ai/mlx-benchmarks/issues/556)) ([f461803](https://github.com/JacobPEvans-ai/mlx-benchmarks/commit/f461803360ba22991f43c929c77593f1a691400c))
+
 ## [0.80.0](https://github.com/JacobPEvans-ai/mlx-benchmarks/compare/v0.79.1...v0.80.0) (2026-12-04)
 
 
