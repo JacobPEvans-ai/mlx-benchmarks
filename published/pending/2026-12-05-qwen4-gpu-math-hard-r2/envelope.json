@@ -1,0 +1,134 @@
+{
+  "campaign_dimensions": {
+    "resource": {
+      "energy_j_per_output_token": null,
+      "power_avg_w": null,
+      "power_max_w": null,
+      "tokens_per_second_per_watt": null
+    },
+    "software": {
+      "engine": "llama.cpp",
+      "engine_build": null,
+      "engine_is_latest_stable": null,
+      "engine_latest_stable_at_run": null,
+      "engine_release_date": null,
+      "engine_version": "b12977-1579b0254"
+    }
+  },
+  "concurrency": 4,
+  "dimension_null_reasons": {
+    "resource.energy_j_per_output_token": "METRICS_URL_UNSET",
+    "resource.power_avg_w": "METRICS_URL_UNSET",
+    "resource.power_max_w": "METRICS_URL_UNSET",
+    "resource.tokens_per_second_per_watt": "METRICS_URL_UNSET",
+    "software.engine_build": "not_applicable",
+    "software.engine_is_latest_stable": "not_applicable",
+    "software.engine_latest_stable_at_run": "not_applicable",
+    "software.engine_release_date": "not_applicable"
+  },
+  "env_class": "under-load",
+  "errors": [],
+  "gen_kwargs": {
+    "max_gen_toks": 1024,
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.95
+  },
+  "git_sha": "f39ed78",
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "model_revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+  "results": [
+    {
+      "metric": "sample_len",
+      "name": "minerva_math500",
+      "output_tokens_mean": null,
+      "output_tokens_median": null,
+      "output_tokens_p90": null,
+      "reasoning_arm": "unstated",
+      "reasoning_tokens_mean": null,
+      "tags": {
+        "measured_at": "backend-direct",
+        "lm_eval_key": "sample_len",
+        "max_gen_toks": "1024",
+        "output_tokens_unavailable_reason": "sample_token_count_unavailable",
+        "reasoning_tokens_unavailable_reason": "reasoning_usage_missing",
+        "tokens_per_correct_unavailable_reason": "output_tokens_unavailable",
+        "total_eval_time_s": "1684.826967333036",
+        "truncation_rate_unavailable_reason": "max_gen_toks_and_finish_reason_missing"
+      },
+      "tokens_per_correct": null,
+      "truncation_rate": null,
+      "unit": "ratio",
+      "value": 500.0
+    },
+    {
+      "metric": "exact_match_none",
+      "name": "minerva_math500",
+      "output_tokens_mean": null,
+      "output_tokens_median": null,
+      "output_tokens_p90": null,
+      "reasoning_arm": "unstated",
+      "reasoning_tokens_mean": null,
+      "tags": {
+        "measured_at": "backend-direct",
+        "lm_eval_key": "exact_match,none",
+        "max_gen_toks": "1024",
+        "output_tokens_unavailable_reason": "sample_token_count_unavailable",
+        "reasoning_tokens_unavailable_reason": "reasoning_usage_missing",
+        "tokens_per_correct_unavailable_reason": "output_tokens_unavailable",
+        "total_eval_time_s": "1684.826967333036",
+        "truncation_rate_unavailable_reason": "max_gen_toks_and_finish_reason_missing"
+      },
+      "tokens_per_correct": null,
+      "truncation_rate": null,
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "metric": "math_verify_none",
+      "name": "minerva_math500",
+      "output_tokens_mean": null,
+      "output_tokens_median": null,
+      "output_tokens_p90": null,
+      "reasoning_arm": "unstated",
+      "reasoning_tokens_mean": null,
+      "tags": {
+        "measured_at": "backend-direct",
+        "lm_eval_key": "math_verify,none",
+        "max_gen_toks": "1024",
+        "output_tokens_unavailable_reason": "sample_token_count_unavailable",
+        "reasoning_tokens_unavailable_reason": "reasoning_usage_missing",
+        "tokens_per_correct_unavailable_reason": "output_tokens_unavailable",
+        "total_eval_time_s": "1684.826967333036",
+        "truncation_rate_unavailable_reason": "max_gen_toks_and_finish_reason_missing"
+      },
+      "tokens_per_correct": null,
+      "truncation_rate": null,
+      "unit": "ratio",
+      "value": 0.774
+    }
+  ],
+  "schema_version": "1",
+  "serving": {
+    "served_model": "unsloth/Qwen4-35B-A3B-GGUF",
+    "stack": "llama.cpp"
+  },
+  "suite": "math-hard",
+  "system": {
+    "chip": "unknown",
+    "engine": {
+      "name": "llama.cpp",
+      "version": "b12977-1579b0254"
+    },
+    "gpu": {
+      "driver": "595.91.07",
+      "model": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "vram_gb": 95.6
+    },
+    "memory_gb": 47,
+    "os": "Linux",
+    "power_limit_w": 325.0
+  },
+  "timestamp": "2026-12-05T11:01:27Z",
+  "trigger": "local"
+}
