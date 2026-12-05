@@ -28,8 +28,8 @@ Retain the normal non-MTP profile as the default.
 Do not modify clustered roles because this single-node experiment was faster. Before any routing change, run matched
 baseline/MTP pairs at 32k, 64k, and 128k contexts with 1, 2, and 4 concurrent requests where supported, output caps
 512, 2048, and 8192, and record tok/s, TTFT, p50/p95 E2E latency, errors, completion/truncation, memory, and human
-quality. Publish every valid pair to the dataset run index. Screenpipe can promote only after shadow traffic shows p95
-E2E latency no worse than 25% over the live 9B path and a clear human quality win.
+quality. Publish every valid pair to the dataset run index. The screenshot pipeline can promote only after shadow
+traffic shows p95 E2E latency no worse than 25% over the live 9B path and a clear human quality win.
 
 Run the repository formatter, evaluation, and test suite. Report changed source files, matched tok/s evidence, and every remaining deployment gate.
 ```
