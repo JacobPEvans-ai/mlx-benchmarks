@@ -96,7 +96,7 @@ class GuidellmConverter:
             raise ValueError("GuideLLM benchmark recorded no requests")
 
         duration = _measured_duration(scheduler_metrics)
-        base_tags = self._base_tags(config, metrics, streams, guidellm_version, max_tokens)
+        base_tags = self._base_tags(config, metrics, streams, guidellm_version, max_tokens, ctx.extra_tags)
         request_totals = _dict(metrics.get("request_totals"))
 
         envelope: Envelope = {
@@ -139,6 +139,7 @@ class GuidellmConverter:
         streams: int,
         guidellm_version: Any,
         max_tokens: int | None,
+        extra_tags: dict[str, str],
     ) -> dict[str, str]:
         tags: dict[str, str] = {
             "thinking": "on",
@@ -154,7 +155,10 @@ class GuidellmConverter:
             tags["prompt_tokens"] = str(round(prompt_mean))
         if max_tokens is not None:
             tags["max_tokens"] = str(max_tokens)
-        return tags
+        # Spread over the base tags, the way the lm-eval converter spreads
+        # ``ctx.extra_tags`` over its own: the publisher's ``--tag`` pairs reach
+        # every row, and a caller-named tag replaces a same-named base one.
+        return {**tags, **{k: str(v) for k, v in extra_tags.items()}}
 
     def _results(
         self,

@@ -99,6 +99,20 @@ def test_guidellm_counts_cap_and_empty_failures_separately(guidellm_report: dict
     assert tags["requests_incomplete"]["note"] == "cancelled at the measurement boundary"
 
 
+def test_guidellm_extra_tags_reach_every_row(guidellm_report: dict) -> None:
+    envelope = get_converter("guidellm").build_envelope(
+        guidellm_report, _ctx(extra_tags={"lane": "studio", "mtp": "off"})
+    )
+    validate_envelope(envelope)
+
+    assert envelope["results"]
+    for row in envelope["results"]:
+        assert row["tags"]["lane"] == "studio"
+        assert row["tags"]["mtp"] == "off"
+        # The base tags survive alongside the caller's.
+        assert row["tags"]["thinking"] == "on"
+
+
 def test_guidellm_campaign_dimensions_for_throughput_suite(guidellm_report: dict) -> None:
     envelope = get_converter("guidellm").build_envelope(guidellm_report, _ctx())
     dimensions = envelope["campaign_dimensions"]
