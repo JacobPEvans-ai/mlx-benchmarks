@@ -1,13 +1,15 @@
-# CI Gate — thin wrapper over the dryvist org reusable workflows
+# CI Gate: thin caller of the org reusable gate.
 #
 # The standard checks (ruff lint/format, pyright type-check, pytest, zizmor,
-# markdown lint, file size) are delegated to the org orchestrator
-# `JacobPEvans/.github/.github/workflows/_ci-gate.yml@<40-hex commit SHA> # vX.Y.Z`. This repo carries NO
-# `run:` lint config of its own for those — pyproject.toml + .pre-commit-config
-# are the single source the org `_python-ci.yml` consumes via `uv run pre-commit`.
+# markdown lint, file size) are delegated to
+# `JacobPEvans/.github/.github/workflows/_ci-gate.yml@v1` from job `gate`. This
+# repo carries NO `run:` lint config of its own for those: pyproject.toml and
+# .pre-commit-config are the single source the org `_python-ci.yml` consumes via
+# `uv run pre-commit`.
 #
-# Genuinely repo-specific checks that the org gate does NOT cover are preserved
-# here as bespoke sibling jobs and folded into a single `Merge Gate`:
+# Repo-specific checks that the org gate does NOT cover are bespoke jobs listed
+# in `gate.needs`. `gate` runs when none of them failed and reports
+# `gate / Merge Gate`, the one required check.
 #
 #   python-security    -> org `_python-security.yml` (pip-audit dependency scan).
 #   osv-scan           -> org `_osv-scan.yml`; the org `_ci-gate.yml` has no OSV
@@ -20,7 +22,8 @@
 #                         against a local synthetic Hub registry.
 #
 # To add a STANDARD check, prefer enabling a toggle on the org `_ci-gate.yml`
-# call below. Add a bespoke job only when the org gate genuinely cannot cover it.
+# call below. Add a bespoke job only when the org gate genuinely cannot cover it,
+# and list it in `gate.needs`.
 
 name: CI Gate
 
@@ -77,8 +80,11 @@ jobs:
   # lint/format, pyright type-check, pytest (the `tests/` suite across the
   # py3.13-only matrix), pip-audit, OSV, zizmor, markdown lint, and file size.
   # ============================================================================
-  standard-ci:
-    name: Standard CI
+  gate:
+    needs: [changes, schema-validate, space-viewer-test, dry-run-publish]
+    # A skipped bespoke job is fine; a failed or cancelled one leaves
+    # `gate / Merge Gate` unreported, which blocks the merge.
+    if: ${{ !cancelled() && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
     permissions:
       contents: read
       pull-requests: read
@@ -182,27 +188,3 @@ jobs:
           uv pip install --python .venv-install/bin/python dist/*.whl
       - name: Dry-run publish against local synthetic Hub metadata
         run: .venv-install/bin/python scripts/dry_run_publish_smoke.py
-
-  # ============================================================================
-  # MERGE GATE — aggregates the org standard gate plus the bespoke jobs. This
-  # is the single check branch protection should require. (The org reusable
-  # surfaces its own internal "Standard CI / Merge Gate"; this outer gate only
-  # needs the caller job, which already reflects that result.)
-  # ============================================================================
-  gate:
-    name: Merge Gate
-    needs:
-      - changes
-      - standard-ci
-      - schema-validate
-      - space-viewer-test
-      - dry-run-publish
-    if: ${{ !cancelled() }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - name: Check all results
-        uses: re-actors/alls-green@b5b5b37504aa4183270bd3d855c52a67f212be35 # release/v1
-        with:
-          allowed-skips: schema-validate, space-viewer-test, dry-run-publish
-          jobs: ${{ toJSON(needs) }}
