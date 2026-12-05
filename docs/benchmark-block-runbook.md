@@ -150,14 +150,15 @@ immutable source commit in the path.
    review the result JSON, `run.json`, and `campaign-dimensions.json`. Keep each
    cell's uptime and patch values with its publication metadata.
 6. **Publish from the workstation.** Semaphore publication stays disabled.
-   Supply `HF_TOKEN_REPOS_ADMIN` through the approved local secret wrapper and
-   map it to the publisher's `HF_TOKEN`. Dry-run the existing
-   `mlx-bench-publish` command first. Add `host_uptime_s=<seconds>` and
-   `guest_uptime_s=<seconds-or-null>` tags; include the null reason when needed.
+   Supply the Hugging Face write token through the approved local secret
+   wrapper as `HF_WRITE_TOKEN` and map it to the publisher's `HF_TOKEN`.
+   Dry-run the existing `mlx-bench-publish` command first. Add
+   `host_uptime_s=<seconds>` and `guest_uptime_s=<seconds-or-null>` tags;
+   include the null reason when needed.
    Never print the token. No dataset token is read by the Semaphore job.
 
    ```sh
-   HF_TOKEN="$HF_TOKEN_REPOS_ADMIN" .venv/bin/mlx-bench-publish \
+   HF_TOKEN="$HF_WRITE_TOKEN" .venv/bin/mlx-bench-publish \
      "run-output/<cell>.json" --kind vllm --suite throughput \
      --campaign-dimensions "run-output/campaign-dimensions.json" \
      --published-metadata "run-output/<published-metadata>.json" \
