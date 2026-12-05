@@ -1,0 +1,343 @@
+{
+  "campaign_dimensions": {
+    "resource": {
+      "energy_j_per_output_token": null,
+      "power_avg_w": null,
+      "power_max_w": null,
+      "tokens_per_second_per_watt": null
+    },
+    "run": {
+      "closed_loop": true,
+      "concurrent_agents": 8,
+      "measured_output_tokens": 128,
+      "prompt_tokens": 1046,
+      "thinking": true
+    },
+    "software": {
+      "engine": null,
+      "engine_build": null,
+      "engine_is_latest_stable": null,
+      "engine_latest_stable_at_run": null,
+      "engine_release_date": null,
+      "engine_version": null
+    },
+    "speed": {
+      "aggregate_output_tokens_per_second": 97.48463278996556,
+      "requests_per_second": 0.7615986936716059,
+      "total_tokens_per_second": 894.1168663704652,
+      "tpot_ms": 81.90204575657845,
+      "ttft_p50_ms": 6125.688791275024,
+      "ttft_p99_ms": 7349.915981292725
+    }
+  },
+  "concurrency": 8,
+  "dimension_null_reasons": {
+    "resource.energy_j_per_output_token": "METRICS_URL_UNSET",
+    "resource.power_avg_w": "METRICS_URL_UNSET",
+    "resource.power_max_w": "METRICS_URL_UNSET",
+    "resource.tokens_per_second_per_watt": "METRICS_URL_UNSET",
+    "software.engine": "not_applicable",
+    "software.engine_build": "not_applicable",
+    "software.engine_is_latest_stable": "not_applicable",
+    "software.engine_latest_stable_at_run": "not_applicable",
+    "software.engine_release_date": "not_applicable",
+    "software.engine_version": "not_applicable"
+  },
+  "env_class": "under-load",
+  "errors": [
+    "length-truncation detection unavailable: no max_tokens in the GuideLLM backend config or request args"
+  ],
+  "git_sha": "f39ed78",
+  "model": "mlx-community/Qwen4-35B-A3B-oQ6e-mtp",
+  "model_revision": "4d0d781bd280aa98bddad170406e1837d10f01ce",
+  "results": [
+    {
+      "duration_seconds": 1313.0274622440338,
+      "metric": "throughput_output_toks_per_s",
+      "name": "guidellm",
+      "output_tokens_mean": 128.0,
+      "output_tokens_median": 128.0,
+      "output_tokens_p90": 128.0,
+      "tags": {
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "benchmark_id": "5086beff-4e85-495f-bb4e-6e7c778e52e6",
+        "concurrency": "8",
+        "guidellm_version": "0.8.1",
+        "prompt_tokens": "1046",
+        "served_model": "mlx-community--Qwen4-35B-A3B-oQ6e-mtp",
+        "thinking": "on"
+      },
+      "unit": "tok/s",
+      "value": 97.48463278996556
+    },
+    {
+      "duration_seconds": 1313.0274622440338,
+      "metric": "throughput_total_toks_per_s",
+      "name": "guidellm",
+      "tags": {
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "benchmark_id": "5086beff-4e85-495f-bb4e-6e7c778e52e6",
+        "concurrency": "8",
+        "guidellm_version": "0.8.1",
+        "prompt_tokens": "1046",
+        "served_model": "mlx-community--Qwen4-35B-A3B-oQ6e-mtp",
+        "thinking": "on"
+      },
+      "unit": "tok/s",
+      "value": 894.1168663704652
+    },
+    {
+      "duration_seconds": 1313.0274622440338,
+      "metric": "throughput_prompt_toks_per_s",
+      "name": "guidellm",
+      "tags": {
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "benchmark_id": "5086beff-4e85-495f-bb4e-6e7c778e52e6",
+        "concurrency": "8",
+        "guidellm_version": "0.8.1",
+        "prompt_tokens": "1046",
+        "served_model": "mlx-community--Qwen4-35B-A3B-oQ6e-mtp",
+        "thinking": "on"
+      },
+      "unit": "tok/s",
+      "value": 796.6322335804996
+    },
+    {
+      "duration_seconds": 1313.0274622440338,
+      "metric": "requests_per_s",
+      "name": "guidellm",
+      "tags": {
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "benchmark_id": "5086beff-4e85-495f-bb4e-6e7c778e52e6",
+        "concurrency": "8",
+        "guidellm_version": "0.8.1",
+        "prompt_tokens": "1046",
+        "served_model": "mlx-community--Qwen4-35B-A3B-oQ6e-mtp",
+        "thinking": "on"
+      },
+      "unit": "req/s",
+      "value": 0.7615986936716059
+    },
+    {
+      "duration_seconds": 1313.0274622440338,
+      "metric": "measured_concurrency_mean",
+      "name": "guidellm",
+      "tags": {
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "benchmark_id": "5086beff-4e85-495f-bb4e-6e7c778e52e6",
+        "concurrency": "8",
+        "guidellm_version": "0.8.1",
+        "prompt_tokens": "1046",
+        "served_model": "mlx-community--Qwen4-35B-A3B-oQ6e-mtp",
+        "thinking": "on"
+      },
+      "unit": "count",
+      "value": 7.983709920637096
+    },
+    {
+      "duration_seconds": 1313.0274622440338,
+      "metric": "ttft_p50_ms",
+      "name": "guidellm",
+      "tags": {
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "benchmark_id": "5086beff-4e85-495f-bb4e-6e7c778e52e6",
+        "concurrency": "8",
+        "guidellm_version": "0.8.1",
+        "prompt_tokens": "1046",
+        "served_model": "mlx-community--Qwen4-35B-A3B-oQ6e-mtp",
+        "thinking": "on"
+      },
+      "unit": "ms",
+      "value": 6125.688791275024
+    },
+    {
+      "duration_seconds": 1313.0274622440338,
+      "metric": "ttft_p99_ms",
+      "name": "guidellm",
+      "tags": {
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "benchmark_id": "5086beff-4e85-495f-bb4e-6e7c778e52e6",
+        "concurrency": "8",
+        "guidellm_version": "0.8.1",
+        "prompt_tokens": "1046",
+        "served_model": "mlx-community--Qwen4-35B-A3B-oQ6e-mtp",
+        "thinking": "on"
+      },
+      "unit": "ms",
+      "value": 7349.915981292725
+    },
+    {
+      "duration_seconds": 1313.0274622440338,
+      "metric": "ttfa_p50_ms",
+      "name": "guidellm",
+      "tags": {
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "benchmark_id": "5086beff-4e85-495f-bb4e-6e7c778e52e6",
+        "concurrency": "8",
+        "guidellm_version": "0.8.1",
+        "prompt_tokens": "1046",
+        "served_model": "mlx-community--Qwen4-35B-A3B-oQ6e-mtp",
+        "thinking": "on"
+      },
+      "unit": "ms",
+      "value": 9487.57290840149
+    },
+    {
+      "duration_seconds": 1313.0274622440338,
+      "metric": "ttfa_p99_ms",
+      "name": "guidellm",
+      "tags": {
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "benchmark_id": "5086beff-4e85-495f-bb4e-6e7c778e52e6",
+        "concurrency": "8",
+        "guidellm_version": "0.8.1",
+        "prompt_tokens": "1046",
+        "served_model": "mlx-community--Qwen4-35B-A3B-oQ6e-mtp",
+        "thinking": "on"
+      },
+      "unit": "ms",
+      "value": 11017.261028289795
+    },
+    {
+      "duration_seconds": 1313.0274622440338,
+      "metric": "tpot_p50_ms",
+      "name": "guidellm",
+      "tags": {
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "benchmark_id": "5086beff-4e85-495f-bb4e-6e7c778e52e6",
+        "concurrency": "8",
+        "guidellm_version": "0.8.1",
+        "prompt_tokens": "1046",
+        "served_model": "mlx-community--Qwen4-35B-A3B-oQ6e-mtp",
+        "thinking": "on"
+      },
+      "unit": "ms",
+      "value": 81.90204575657845
+    },
+    {
+      "duration_seconds": 1313.0274622440338,
+      "metric": "itl_p50_ms",
+      "name": "guidellm",
+      "tags": {
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "benchmark_id": "5086beff-4e85-495f-bb4e-6e7c778e52e6",
+        "concurrency": "8",
+        "guidellm_version": "0.8.1",
+        "prompt_tokens": "1046",
+        "served_model": "mlx-community--Qwen4-35B-A3B-oQ6e-mtp",
+        "thinking": "on"
+      },
+      "unit": "ms",
+      "value": 34.19433991740069
+    },
+    {
+      "metric": "request_errors",
+      "name": "guidellm",
+      "tags": {
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "benchmark_id": "5086beff-4e85-495f-bb4e-6e7c778e52e6",
+        "concurrency": "8",
+        "guidellm_version": "0.8.1",
+        "prompt_tokens": "1046",
+        "served_model": "mlx-community--Qwen4-35B-A3B-oQ6e-mtp",
+        "thinking": "on"
+      },
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "metric": "requests_incomplete",
+      "name": "guidellm",
+      "tags": {
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "benchmark_id": "5086beff-4e85-495f-bb4e-6e7c778e52e6",
+        "concurrency": "8",
+        "guidellm_version": "0.8.1",
+        "prompt_tokens": "1046",
+        "served_model": "mlx-community--Qwen4-35B-A3B-oQ6e-mtp",
+        "thinking": "on"
+      },
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "metric": "requests_successful",
+      "name": "guidellm",
+      "tags": {
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "benchmark_id": "5086beff-4e85-495f-bb4e-6e7c778e52e6",
+        "concurrency": "8",
+        "guidellm_version": "0.8.1",
+        "prompt_tokens": "1046",
+        "served_model": "mlx-community--Qwen4-35B-A3B-oQ6e-mtp",
+        "thinking": "on"
+      },
+      "unit": "count",
+      "value": 1000.0
+    },
+    {
+      "metric": "requests_total",
+      "name": "guidellm",
+      "tags": {
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "benchmark_id": "5086beff-4e85-495f-bb4e-6e7c778e52e6",
+        "concurrency": "8",
+        "guidellm_version": "0.8.1",
+        "prompt_tokens": "1046",
+        "served_model": "mlx-community--Qwen4-35B-A3B-oQ6e-mtp",
+        "thinking": "on"
+      },
+      "unit": "count",
+      "value": 1000.0
+    },
+    {
+      "metric": "truncated_or_empty_answers",
+      "name": "guidellm",
+      "tags": {
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "benchmark_id": "5086beff-4e85-495f-bb4e-6e7c778e52e6",
+        "concurrency": "8",
+        "failed_empty_answers": "400",
+        "failed_truncated": "1000",
+        "guidellm_version": "0.8.1",
+        "prompt_tokens": "1046",
+        "served_model": "mlx-community--Qwen4-35B-A3B-oQ6e-mtp",
+        "thinking": "on"
+      },
+      "truncation_rate": 1.0,
+      "unit": "count",
+      "value": 1000.0
+    }
+  ],
+  "schema_version": "1",
+  "serving": {
+    "served_model": "mlx-community--Qwen4-35B-A3B-oQ6e-mtp",
+    "stack": "omlx"
+  },
+  "suite": "throughput",
+  "system": {
+    "chip": "Apple M4 Max",
+    "kernel": "27.2.0",
+    "memory_gb": 128,
+    "os": "macOS 27.2.1",
+    "python_version": "3.14.6"
+  },
+  "timestamp": "2026-12-05T12:58:30Z",
+  "trigger": "local"
+}
