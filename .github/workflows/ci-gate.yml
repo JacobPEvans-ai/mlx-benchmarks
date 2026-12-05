@@ -7,9 +7,9 @@
 # .pre-commit-config are the single source the org `_python-ci.yml` consumes via
 # `uv run pre-commit`.
 #
-# Repo-specific checks that the org gate does NOT cover are bespoke jobs
-# aggregated by `local`. `gate` runs after `local` succeeds and reports
-# `gate / Merge Gate`; `merge-gate` reports both results as `Merge Gate`.
+# Repo-specific checks that the org gate does NOT cover are bespoke jobs listed
+# in `gate.needs`. `gate` runs when none of them failed and reports
+# `gate / Merge Gate`, the one required check.
 #
 #   python-security    -> org `_python-security.yml` (pip-audit dependency scan).
 #   osv-scan           -> org `_osv-scan.yml`; the org `_ci-gate.yml` has no OSV
@@ -23,7 +23,7 @@
 #
 # To add a STANDARD check, prefer enabling a toggle on the org `_ci-gate.yml`
 # call below. Add a bespoke job only when the org gate genuinely cannot cover it,
-# and list it in `local.needs`.
+# and list it in `gate.needs`.
 
 name: CI Gate
 
@@ -81,8 +81,10 @@ jobs:
   # py3.13-only matrix), pip-audit, OSV, zizmor, markdown lint, and file size.
   # ============================================================================
   gate:
-    needs: [local]
-    if: ${{ !cancelled() && needs.local.result == 'success' }}
+    needs: [changes, schema-validate, space-viewer-test, dry-run-publish]
+    # A skipped bespoke job is fine; a failed or cancelled one leaves
+    # `gate / Merge Gate` unreported, which blocks the merge.
+    if: ${{ !cancelled() && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
     permissions:
       contents: read
       pull-requests: read
@@ -186,36 +188,3 @@ jobs:
           uv pip install --python .venv-install/bin/python dist/*.whl
       - name: Dry-run publish against local synthetic Hub metadata
         run: .venv-install/bin/python scripts/dry_run_publish_smoke.py
-
-  # ============================================================================
-  # AGGREGATES: `local` covers the bespoke jobs; `merge-gate` covers `local`
-  # and the org gate.
-  # ============================================================================
-  local:
-    name: Local checks
-    needs:
-      - changes
-      - schema-validate
-      - space-viewer-test
-      - dry-run-publish
-    if: ${{ !cancelled() }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - name: Check all results
-        uses: re-actors/alls-green@b5b5b37504aa4183270bd3d855c52a67f212be35 # release/v1
-        with:
-          allowed-skips: schema-validate, space-viewer-test, dry-run-publish
-          jobs: ${{ toJSON(needs) }}
-
-  merge-gate:
-    name: Merge Gate
-    needs: [local, gate]
-    if: ${{ !cancelled() }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - name: Check all results
-        uses: re-actors/alls-green@b5b5b37504aa4183270bd3d855c52a67f212be35 # release/v1
-        with:
-          jobs: ${{ toJSON(needs) }}
