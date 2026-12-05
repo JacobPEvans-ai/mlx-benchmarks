@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.82.0](https://github.com/JacobPEvans-ai/mlx-benchmarks/compare/v0.81.0...v0.82.0) (2026-12-05)
+
+
+### Features
+
+* **agent:** qwen-code run j-a9380d5a3b1792d9 ([9d774de](https://github.com/JacobPEvans-ai/mlx-benchmarks/commit/9d774de743d230fcaf9722eb5eec7989955b8c57))
+* **agent:** qwen-code run j-ea3c53b5cd0ed5ef ([83adbb6](https://github.com/JacobPEvans-ai/mlx-benchmarks/commit/83adbb6c7078cd1ddc32b9f0507bc957eae60668))
+
+
+### Bug Fixes
+
+* **converters:** apply --tag extra tags to guidellm rows ([#563](https://github.com/JacobPEvans-ai/mlx-benchmarks/issues/563)) ([9d774de](https://github.com/JacobPEvans-ai/mlx-benchmarks/commit/9d774de743d230fcaf9722eb5eec7989955b8c57))
+
+
+### Documentation
+
+* correct the Hugging Face token notes ([#561](https://github.com/JacobPEvans-ai/mlx-benchmarks/issues/561)) ([83adbb6](https://github.com/JacobPEvans-ai/mlx-benchmarks/commit/83adbb6c7078cd1ddc32b9f0507bc957eae60668))
+
 ## [0.81.0](https://github.com/JacobPEvans-ai/mlx-benchmarks/compare/v0.80.0...v0.81.0) (2026-12-05)
 
 
