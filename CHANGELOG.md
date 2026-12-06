@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.84.0](https://github.com/JacobPEvans-ai/mlx-benchmarks/compare/v0.83.0...v0.84.0) (2026-12-06)
+
+
+### Features
+
+* **agent:** opencode-qwen run j-17bb1ca6c19d191f ([9532a4a](https://github.com/JacobPEvans-ai/mlx-benchmarks/commit/9532a4aa31515e56c34035f295337c19802fd6c2))
+
+
+### Bug Fixes
+
+* **configs:** replace retired Qwen3.8 candidates with Qwen4 ([#569](https://github.com/JacobPEvans-ai/mlx-benchmarks/issues/569)) ([9532a4a](https://github.com/JacobPEvans-ai/mlx-benchmarks/commit/9532a4aa31515e56c34035f295337c19802fd6c2))
+
 ## [0.83.0](https://github.com/JacobPEvans-ai/mlx-benchmarks/compare/v0.82.0...v0.83.0) (2026-12-05)
 
 
