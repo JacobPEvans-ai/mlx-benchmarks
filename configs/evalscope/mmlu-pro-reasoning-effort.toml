@@ -1,4 +1,4 @@
-# Seeded MMLU-Pro generative CoT evaluation with explicit Qwen3.8 reasoning arms.
+# Seeded MMLU-Pro generative CoT evaluation with explicit Qwen4-35B-A3B reasoning arms.
 # Four shuffled test questions per subject across 14 subjects (56 total).
 # No judge model is configured; MMLU-Pro extracts the final answer letter.
 config_name = "evalscope/mmlu-pro-reasoning-effort"
