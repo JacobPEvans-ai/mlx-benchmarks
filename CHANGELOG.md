@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.84.1](https://github.com/JacobPEvans-ai/mlx-benchmarks/compare/v0.84.0...v0.84.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* **ci:** run the merge gate on every result ([#571](https://github.com/JacobPEvans-ai/mlx-benchmarks/issues/571)) ([00fe285](https://github.com/JacobPEvans-ai/mlx-benchmarks/commit/00fe28588257dc7a4e88167594e7a8d9df2a92ae))
+
 ## [0.84.0](https://github.com/JacobPEvans-ai/mlx-benchmarks/compare/v0.83.0...v0.84.0) (2026-12-06)
 
 
