@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.84.3](https://github.com/JacobPEvans-ai/mlx-benchmarks/compare/v0.84.2...v0.84.3) (2026-12-22)
+
+
+### Documentation
+
+* **rankings:** add our own agent checks on Qwen4-35B-A3B ([#576](https://github.com/JacobPEvans-ai/mlx-benchmarks/issues/576)) ([beac8d8](https://github.com/JacobPEvans-ai/mlx-benchmarks/commit/beac8d857140287aa4feef4f57e93fffd3251a62))
+
 ## [0.84.2](https://github.com/JacobPEvans-ai/mlx-benchmarks/compare/v0.84.1...v0.84.2) (2026-12-22)
 
 
