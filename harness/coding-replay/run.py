@@ -249,6 +249,7 @@ def wait_for_slot(
     deadline_s: float = 600.0,
     interval_s: float = 5.0,
     request_timeout_s: float = 30.0,
+    bearer_env: str | None = None,
 ) -> bool:
     """Poll the endpoint for a real 200 completion; the gate refuses rather than queues.
 
@@ -267,13 +268,16 @@ def wait_for_slot(
     body = json.dumps(
         {"model": model, "messages": [{"role": "user", "content": "OK"}], "max_tokens": 1}
     ).encode()
+    headers = {"Content-Type": "application/json"}
+    if bearer_env is not None:
+        headers["Authorization"] = f"Bearer {os.environ[bearer_env]}"
     deadline = time.monotonic() + deadline_s
     announced = False
     while True:
         remaining = deadline - time.monotonic()
         if remaining <= 0:
             return False
-        req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
+        req = urllib.request.Request(url, data=body, headers=headers)
         try:
             with urllib.request.urlopen(req, timeout=min(request_timeout_s, remaining)) as resp:
                 if resp.status == 200:
@@ -407,6 +411,7 @@ def run_task(
     rate_limit_attempts: int = 4,
     dedicated: bool = False,
     reasoning_effort: str = "unstated",
+    bearer_env: str | None = None,
 ) -> dict[str, Any]:
     repo, pr, base = task["repo"], task["pr"], task["base"]
     name = task_name(repo, pr)
@@ -426,7 +431,7 @@ def run_task(
     # and not a misconfiguration. Measured: a 12-task run lost its third task to
     # exactly this, 7.9s and zero steps, with two attempts exhausted.
     for attempt in range(rate_limit_attempts):
-        if not wait_for_slot(base_url, phys, deadline_s=slot_wait_s):
+        if not wait_for_slot(base_url, phys, deadline_s=slot_wait_s, bearer_env=bearer_env):
             break
         slot_opened = True
         start = time.time()
@@ -528,6 +533,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     ap.add_argument("--work-dir", type=Path, required=True, help="scratch directory for per-task clones")
     ap.add_argument("--base-url", default="http://127.0.0.1:11434/v1")
+    ap.add_argument(
+        "--bearer-env", help="name of the environment variable holding the bearer key for the readiness probe"
+    )
     ap.add_argument("--model", required=True)
     ap.add_argument("--tag", required=True, help="run tag recorded on every task row")
     ap.add_argument("--filter", default=".", help="regex over 'repo#pr', matched with re.search")
@@ -614,6 +622,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.rate_limit_attempts,
                 args.dedicated,
                 args.reasoning_effort,
+                args.bearer_env,
             )
             out.write(json.dumps(row) + "\n")
             out.flush()

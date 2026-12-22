@@ -379,6 +379,26 @@ def test_wait_for_slot_gives_up_within_its_deadline(monkeypatch: Any) -> None:
     assert time.monotonic() - started < 5.0
 
 
+def test_wait_for_slot_bearer_header_from_env(monkeypatch: Any) -> None:
+    recorded: list[Any] = []
+
+    def capture(req: Any, **_kwargs: Any) -> _FakeResp:
+        recorded.append(req)
+        return _FakeResp()
+
+    monkeypatch.setattr(runner.urllib.request, "urlopen", capture)
+    monkeypatch.setenv("CODING_REPLAY_TEST_KEY", "example")
+
+    runner.wait_for_slot("http://x/v1", "m", deadline_s=5.0, bearer_env="CODING_REPLAY_TEST_KEY")
+    assert recorded, "no request was attempted"
+    assert recorded[-1].get_header("Authorization") == "Bearer example"
+
+    recorded.clear()
+    runner.wait_for_slot("http://x/v1", "m", deadline_s=5.0)
+    assert recorded, "no request was attempted"
+    assert recorded[-1].get_header("Authorization") is None
+
+
 def test_wait_for_slot_never_lets_one_request_outlive_the_budget(monkeypatch: Any) -> None:
     # A single request must not outlive the whole budget — that is precisely how
     # a 120s timeout under a 60-attempt loop turned into hours of silent stall.
