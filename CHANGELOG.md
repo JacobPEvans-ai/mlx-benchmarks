@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.84.2](https://github.com/JacobPEvans-ai/mlx-benchmarks/compare/v0.84.1...v0.84.2) (2026-12-22)
+
+
+### Bug Fixes
+
+* **coding-replay:** send a bearer key with the readiness probe ([#574](https://github.com/JacobPEvans-ai/mlx-benchmarks/issues/574)) ([20d541f](https://github.com/JacobPEvans-ai/mlx-benchmarks/commit/20d541f327d5ea2b87d79c694fff5205cda6e876))
+
 ## [0.84.1](https://github.com/JacobPEvans-ai/mlx-benchmarks/compare/v0.84.0...v0.84.1) (2026-12-19)
 
 
