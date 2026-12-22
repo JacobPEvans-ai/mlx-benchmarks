@@ -109,7 +109,8 @@ That poll is bounded by wall clock (`--slot-wait-s`, default 600). If no slot
 opens inside it the run **aborts** rather than scoring the task: a model that
 was never asked would otherwise record a zero indistinguishable from a real
 failure. Raise the flag only for an endpoint known to be slow to admit — never
-to ride out a wedged one.
+to ride out a wedged one. Pass `--bearer-env NAME` when the endpoint needs a
+key; the probe reads it from that environment variable.
 
 ```sh
 uv run harness/coding-replay/run.py \
