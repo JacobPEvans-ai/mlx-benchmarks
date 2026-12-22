@@ -87,6 +87,8 @@ it runs 20/20 with `repetition_penalty 1.05` (18/20 without), a guardrail its
 deep-brain alias now carries (JacobPEvans/ansible-proxmox-apps#891). Single unreplicated
 runs — directional only; maturity stays 1/4.
 
+Our own agent checks on Qwen4-35B-A3B: [docs/own-agent-checks.md](docs/own-agent-checks.md).
+
 ## Full catalog
 
 Moved to [docs/rankings-catalog.md](docs/rankings-catalog.md) — every
