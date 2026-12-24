@@ -111,7 +111,7 @@ def knn_predict(
 
 
 def percentile(values: Sequence[float], pct: float) -> float:
-    """Nearest-rank-style percentile matching the factual runner."""
+    """Nearest-rank-style percentile."""
     if not values:
         return 0.0
     ordered = sorted(values)

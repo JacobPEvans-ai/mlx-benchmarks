@@ -41,18 +41,6 @@ dedicated repo **`dryvist/llm-prompt-evals`**. Rationale (verified July 2026):
 - The catalog repo stays pure (its governance keeps consumer tooling,
   secrets, and schedules out); `mlx-benchmarks` stays a model-benchmark repo.
 
-### promptstack is superseded
-
-The bespoke `promptstack` suite ([promptstack.md](promptstack.md)) solved this
-problem before a dedicated tool was chosen. Under the framework decision it is
-superseded: its four probe banks (reasoning, tool_call incl. the negative
-bank, instruction, homelab_qa) migrate into `llm-prompt-evals` test datasets,
-and its adoption discipline (deterministic checks first, replicated runs,
-no "best/worst" verdict language — see [verdict-policy.md](verdict-policy.md))
-carries over as framework rules. Published promptstack shards remain valid
-history in the dataset. The harness code stays until `llm-prompt-evals` covers
-all four probe classes, then gets retired in a follow-up.
-
 ### Publishing Promptfoo JSON
 
 `mlx-bench-publish --kind promptfoo --suite framework-eval` converts
@@ -106,5 +94,6 @@ uv run --extra inspect mlx-bench-publish run.eval --kind inspect-ai --suite reas
 3. **P3 — `ansible-proxmox-apps`**: homelab GitHub runner for
    `llm-prompt-evals` fabric jobs (security model above).
 4. **P4 — API apps**: wire Galileo free tier.
-5. **Completed — this repo**: retired the custom `promptstack` runner while
-   retaining `--kind promptstack` for historical shards.
+5. **This repo**: publishes Promptfoo results with `--kind promptfoo`; the four probe
+   banks (reasoning, tool calls, instructions, grounded answers) live in
+   `llm-prompt-evals`.

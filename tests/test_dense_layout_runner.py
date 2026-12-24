@@ -2,7 +2,7 @@
 
 ``harness/dense_layout/run.py`` is a standalone PEP 723 script (not part of the
 package), so it is loaded here via importlib — the same pattern
-``test_factual_runner.py`` uses. Its network (httpx) and scoring (jiwer)
+``test_agentic_runner.py`` uses. Its network (httpx) and scoring (jiwer)
 dependencies are imported lazily inside the functions, keeping this module
 importable in a bare test environment; the tests that need those dependencies
 skip when they are absent and run in CI where they are installed.

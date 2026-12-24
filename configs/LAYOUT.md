@@ -64,9 +64,6 @@ configs/
 │   └── fio.toml              # storage baseline -> --kind fio
 ├── s1-routing/
 │   └── s1-routing.toml       # in-repo runner: harness/s1-routing/run.py
-├── factual/
-│   ├── grounded-summary.toml # in-repo runner: harness/factual/run.py
-│   └── fixtures/             # evidence bundles with known-correct answers
 ├── coding-replay/
 │   └── tasks.json            # in-repo runner: harness/coding-replay/run.py
 ├── tau2/
@@ -79,8 +76,8 @@ configs/
 ```
 
 Two files here break the "(tool, suite) runbook" rule, deliberately:
-`factual/fixtures/` and `coding-replay/tasks.json` are
-**data read by their runners at run time**, not documentation — freezing them beside their config is what makes a score reproducible across runs. Each
+`coding-replay/tasks.json` is **data read by its runner at run time**, not
+documentation — freezing it here is what makes a score reproducible across runs. Each
 `coding-replay` task pins a real merged PR (repo, PR number, base commit,
 title/body, changed files, and a named repo check) so a replay always starts
 from the same base and scores against the same file set; the repo-to-local-
@@ -124,8 +121,7 @@ its inventory, endpoint, cache, and power contract is documented in
 
 The repo owns conversion after a supported run: `vllm bench serve` output uses
 the existing `--kind vllm` converter; `gbench` `summary.json` output uses
-`--kind gbench` (retaining `--kind throughput-probe` and `--kind promptstack`
-for historical shards only); lm-eval
+`--kind gbench` (retaining `--kind throughput-probe` for historical shards only); lm-eval
 JSON uses `--kind lm-eval`; the `results.json` from `tau2 run` uses `--kind tau2`
 ([tau2 guide](../docs/tau2.md)); and a Harbor job directory from `harbor run` uses
 `--kind harbor` ([runbook](harbor/terminal-bench.toml)). `llama-bench -o json` and

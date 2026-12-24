@@ -74,11 +74,10 @@ and [GuideLLM](https://github.com/vllm-project/guidellm) (the reasoning-on
 serving sweep) — none installed by this repo: lm-eval and benchmark_serving
 are invoked through thin `uvx` wrappers in the serving stack (nix-ai
 `mlx-eval` / `mlx-bench`), GuideLLM through
-`scripts/run-guidellm-sweep.sh`. The `tool-calling` and `grounded-summary`
-suites are standalone PEP 723 runners under `harness/`, documented in
-[`docs/agentic.md`](docs/agentic.md) and [`docs/shootout.md`](docs/shootout.md)
-(`promptstack` is retired in favor of Promptfoo / `llm-prompt-evals`, see
-[`docs/promptstack.md`](docs/promptstack.md)).
+`scripts/run-guidellm-sweep.sh`. The `tool-calling` suite is a standalone
+PEP 723 runner under `harness/`, documented in
+[`docs/agentic.md`](docs/agentic.md). Prompt and grounded-answer checks run in
+Promptfoo, see [`docs/prompt-eval-framework.md`](docs/prompt-eval-framework.md).
 
 [`configs/LAYOUT.md`](configs/LAYOUT.md) is the single source of truth for which
 suites are wired to which tool.
@@ -121,7 +120,7 @@ Speed and intelligence weigh equally; see
 ├── examples/                 <- envelope fixtures + host walkthroughs
 ├── pyproject.toml            <- package + lint/type/test config
 ├── src/mlx_benchmarks/       <- publisher, envelope, system, CLI,
-│                                shootout ranker, converters/ (per --kind)
+│                                converters/ (per --kind)
 ├── tests/                    <- package tests + fixtures
 ├── configs/                  <- one runbook per (tool, suite); see LAYOUT.md
 │                                (one per suite, plus shootout/)

@@ -223,36 +223,6 @@ def test_cli_agentic_dry_run(
     assert "dry-run" in captured.err.lower() or "planned" in captured.err.lower()
 
 
-def test_cli_promptstack_dry_run(
-    tmp_path: Path,
-    promptstack_sample: dict,
-    published_metadata: dict,
-    mock_hf_registry: None,
-    capsys: pytest.CaptureFixture,
-) -> None:
-    promptstack_sample["model_revision"] = "a" * 40
-    results_path = _write_sample(tmp_path, promptstack_sample)
-    exit_code = main(
-        [
-            str(results_path),
-            "--kind",
-            "promptstack",
-            "--suite",
-            "promptstack",
-            "--git-sha",
-            "deadbeef",
-            "--timestamp",
-            "2026-04-24T18:30:00Z",
-            "--published-metadata",
-            str(_write_metadata(tmp_path, published_metadata)),
-            "--dry-run",
-        ]
-    )
-    assert exit_code == 0
-    captured = capsys.readouterr()
-    assert "dry-run" in captured.err.lower() or "planned" in captured.err.lower()
-
-
 def test_cli_rejects_hostname_override(tmp_path: Path, lm_eval_sample: dict) -> None:
     results_path = _write_sample(tmp_path, lm_eval_sample)
     with pytest.raises(SystemExit):

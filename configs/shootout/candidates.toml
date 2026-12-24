@@ -2,7 +2,7 @@
 #
 # The question: which single model, running ALONE on the Studio, is the most
 # accurate brain for an autonomous agent that makes MCP tool calls, reads the
-# results, and writes factual digests. Procedure: docs/shootout.md.
+# results, and writes factual digests.
 #
 # Physical model ids live here (and in the nix-ai catalog) — never in a nix
 # module option or option example, which a CI check rejects.

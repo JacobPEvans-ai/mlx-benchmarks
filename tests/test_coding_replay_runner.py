@@ -2,7 +2,7 @@
 
 ``harness/coding-replay/run.py`` is a standalone PEP 723 script (not part of
 the package), so it is loaded here via importlib — the same pattern
-``test_agentic_runner.py`` and ``test_factual_runner.py`` use. It has no
+``test_agentic_runner.py`` uses. It has no
 network or subprocess dependency at import time, so no live endpoint, served
 model, or git checkout is needed to exercise these functions.
 """
