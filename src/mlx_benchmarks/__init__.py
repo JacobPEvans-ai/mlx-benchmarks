@@ -16,4 +16,4 @@ __all__ = [
     "validate_envelope",
 ]
 
-__version__ = "0.88.0"  # x-release-please-version
+__version__ = "0.89.0"  # x-release-please-version

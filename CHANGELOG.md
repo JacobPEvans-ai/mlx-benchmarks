@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.89.0](https://github.com/JacobPEvans-ai/mlx-benchmarks/compare/v0.88.0...v0.89.0) (2026-12-24)
+
+
+### Features
+
+* **index:** list the two codeskills-bench runs of Qwen4-35B ([#594](https://github.com/JacobPEvans-ai/mlx-benchmarks/issues/594)) ([a9aa230](https://github.com/JacobPEvans-ai/mlx-benchmarks/commit/a9aa230fc9e2fd7acbef83dc65ebef0ed131e568))
+* **results:** add two codeskills-bench runs of Qwen4-35B ([#592](https://github.com/JacobPEvans-ai/mlx-benchmarks/issues/592)) ([25c7cec](https://github.com/JacobPEvans-ai/mlx-benchmarks/commit/25c7cecf4c9e07158f11781b5c0fd0ecd0226302))
+
 ## [0.88.0](https://github.com/JacobPEvans-ai/mlx-benchmarks/compare/v0.87.0...v0.88.0) (2026-12-24)
 
 
