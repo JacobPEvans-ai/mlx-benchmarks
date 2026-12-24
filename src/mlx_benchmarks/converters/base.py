@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import datetime
+import math
+from collections import defaultdict
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Literal, Protocol
+from typing import Any, Literal, Protocol, cast
 
 from mlx_benchmarks.envelope import CampaignDimensions, Envelope, Result, Serving, System
 
@@ -82,6 +84,35 @@ def apply_optional_fields(envelope: Envelope, ctx: ConverterContext) -> Envelope
         envelope["model_task"] = ctx.model_task
     if ctx.model_task_source is not None:
         envelope["model_task_source"] = ctx.model_task_source
+    return envelope
+
+
+def add_score_quality(envelope: Envelope, scores: list[tuple[str, float]]) -> Envelope:
+    """Add n, mean, standard error and 95% interval to ``campaign_dimensions.quality``.
+
+    ``scores`` holds one (task, score) pair per attempt. Attempts at one task are not
+    independent. The standard error is therefore clustered by task
+    (https://arxiv.org/abs/2411.00640), and the Wilson interval counts tasks instead of
+    attempts, so repeating a task never narrows it. A quality field the caller declared
+    stays as declared.
+    """
+    score = sum(value for _, value in scores) / len(scores)
+    deviations: dict[str, float] = defaultdict(float)
+    for task, value in scores:
+        deviations[task] += value - score
+    n = len(deviations)
+    quality: dict[str, Any] = {"sample_count": len(scores), "score": score}
+    if n > 1:  # one task shows no spread between tasks
+        quality["standard_error"] = math.hypot(*deviations.values()) / len(scores)
+    if all(0 <= value <= 1 for _, value in scores):
+        z = 1.96
+        center = (score + z**2 / (2 * n)) / (1 + z**2 / n)
+        half = z * math.sqrt(score * (1 - score) / n + z**2 / (4 * n**2)) / (1 + z**2 / n)
+        quality["confidence_interval_low"] = max(center - half, 0.0)
+        quality["confidence_interval_high"] = min(center + half, 1.0)
+    dimensions = cast("CampaignDimensions", dict(envelope.get("campaign_dimensions") or {}))
+    dimensions["quality"] = {**quality, **(dimensions.get("quality") or {})}
+    envelope["campaign_dimensions"] = dimensions
     return envelope
 
 
