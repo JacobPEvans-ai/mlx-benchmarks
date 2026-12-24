@@ -89,6 +89,10 @@ runs — directional only; maturity stays 1/4.
 
 Our own agent checks on Qwen4-35B-A3B: [docs/own-agent-checks.md](docs/own-agent-checks.md).
 
+Qwen4-35B-A3B (oQ6e, MTP) on one MacBook Pro M4 Max 128GB, oMLX 0.8.9, under-load, one run per cell (2026-12-24):
+390 total tok/s at 4K input and one request, 515 at four requests, 907 at 32K input and one request. Real code as
+prompt, draft head on. 160 of 160 tool calls valid; with thinking on, the multi-turn track degraded in round 18.
+
 ## Full catalog
 
 Moved to [docs/rankings-catalog.md](docs/rankings-catalog.md) — every
