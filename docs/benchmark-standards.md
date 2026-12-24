@@ -44,7 +44,11 @@ for result rows.
    tokens, c8 measured 774 output tok/s with two MTP draft tokens and 66% draft
    acceptance; MTP-3 and MTP-4 are being measured. Record depth and the ratio
    of `vllm:spec_decode_num_accepted_tokens_total` to
-   `vllm:spec_decode_num_draft_tokens_total` on every MTP row.
+   `vllm:spec_decode_num_draft_tokens_total` on every MTP row. Lead with
+   real-text prompts (`--dataset-name custom`): after random tokens a model
+   repeats itself, the draft head predicts the loop, and the MTP-on row reads
+   too fast. Keep random-token cells as a matched on/off pair, and tag every
+   row with `prompt_text`.
 
 7. **Intelligence.** Use quick suites with room below saturation. Drop any
    suite where a compared model scores 90% or higher. Use IFBench through
@@ -78,7 +82,8 @@ for result rows.
     macOS does not expose fan duty. Publish uptime as `host_uptime_s` and
     `guest_uptime_s`. If an uptime read fails, record `null` with its reason.
     Use these machine labels: `RTX PRO 6000 Max-Q 96GB`,
-    `RTX 4080 SUPER 16GB`, `Mac Studio M4 Max 128GB`, and
+    `RTX 4080 SUPER 16GB`, `Mac Studio M4 Max 128GB`,
+    `MacBook Pro M4 Max 128GB`, and
     `2x Apple M4 Max 128GB (Thunderbolt RDMA)`.
 
 12. **Models.** Use trusted sources only: nvidia, unsloth, bartowski,

@@ -214,3 +214,18 @@ def test_backfill_shards_reject_wrong_cache_configuration_types() -> None:
 
     with pytest.raises(ValueError, match=r"invalid type for run.prefix_cache"):
         _validator().validate_entries([entry])
+
+
+def test_scored_omlx_entry_needs_a_stable_release_version() -> None:
+    entry = _entry(
+        path="data/run-2026-09-02T00-00-00-macbook.parquet",
+        status="scored",
+        machine="MacBook Pro M4 Max 128GB",
+        engine="oMLX",
+        engine_version="0.8.9",
+    )
+
+    _validator().validate_entries([entry])
+
+    with pytest.raises(ValueError, match="oMLX version must be a stable release"):
+        _validator().validate_entries([{**entry, "engine_version": "0.8.9.dev1"}])
