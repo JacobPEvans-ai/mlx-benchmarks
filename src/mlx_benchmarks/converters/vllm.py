@@ -133,10 +133,14 @@ def _bench_serve_started_at(raw: dict[str, Any]) -> datetime.datetime | None:
     if not isinstance(raw_date, str):
         return None
     try:
-        return datetime.datetime.strptime(raw_date, "%Y%m%d-%H%M%S").replace(tzinfo=datetime.UTC)
+        ended_at = datetime.datetime.strptime(raw_date, "%Y%m%d-%H%M%S").replace(tzinfo=datetime.UTC)
     except ValueError:
         log.warning("ignoring non-vLLM bench serve raw['date']=%r", raw_date)
         return None
+    # `vllm bench serve` takes `date` after the last request, when it saves the result.
+    return (ended_at - datetime.timedelta(seconds=_finite_number(raw.get("duration")) or 0)).replace(
+        microsecond=0
+    )
 
 
 def _finite_number(value: Any) -> float | None:
