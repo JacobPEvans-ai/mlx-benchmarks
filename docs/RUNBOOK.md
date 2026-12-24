@@ -27,7 +27,7 @@ still **provisional**: a verdict is final only per the
 [verdict policy](verdict-policy.md) (**≥4 runs ≥5 days apart, validated pairs,
 both environment classes**). Read it before any "best/worst" claim.
 
-`promptstack`, `factual`, `coding-replay` (real-merged-PR replay suite —
+`coding-replay` (real-merged-PR replay suite —
 invocation and scoring in [`coding-replay.md`](coding-replay.md)), and
 `dense-layout-image-text` (`harness/dense_layout/`) feed no `RANKINGS.md` row.
 
@@ -235,7 +235,7 @@ Bump **Maturity** only for a validated pair ≥5 days out; keep the verdict
 - [Standards](benchmark-standards.md).
 - [Verdict policy](verdict-policy.md) — compare models and set verdicts.
 - [Traps](benchmark-traps.md) — parser map and serving flags.
-- [`agentic.md`](agentic.md) · [`promptstack.md`](promptstack.md) ·
+- [`agentic.md`](agentic.md) ·
   [`model-notes.md`](model-notes.md) — suite depth, per-class quirks.
 - [`../configs/LAYOUT.md`](../configs/LAYOUT.md) · [`../RANKINGS.md`](../RANKINGS.md)
   · [`../examples/`](../examples/) — configs, leaderboard, walkthroughs.

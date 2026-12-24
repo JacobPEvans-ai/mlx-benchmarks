@@ -7,7 +7,6 @@ from mlx_benchmarks.converters.bench_serve import BenchServeConverter
 from mlx_benchmarks.converters.coding_replay import CodingReplayConverter
 from mlx_benchmarks.converters.dense_layout import DenseLayoutConverter
 from mlx_benchmarks.converters.evalscope import EvalScopeConverter
-from mlx_benchmarks.converters.factual import FactualConverter
 from mlx_benchmarks.converters.fio import FioConverter
 from mlx_benchmarks.converters.gbench import GbenchConverter
 from mlx_benchmarks.converters.gpu_burn import GpuBurnConverter
@@ -20,7 +19,6 @@ from mlx_benchmarks.converters.mbw import MbwConverter
 from mlx_benchmarks.converters.nvbandwidth import NvbandwidthConverter
 from mlx_benchmarks.converters.nvidia_offload import KvOffloadConverter, MoeOffloadConverter
 from mlx_benchmarks.converters.promptfoo import PromptfooConverter
-from mlx_benchmarks.converters.promptstack import PromptstackConverter
 from mlx_benchmarks.converters.tau2 import Tau2Converter
 from mlx_benchmarks.converters.throughput_probe import ThroughputProbeConverter
 from mlx_benchmarks.converters.vllm import VllmConverter
@@ -34,7 +32,6 @@ __all__ = [
     "ConverterContext",
     "DenseLayoutConverter",
     "EvalScopeConverter",
-    "FactualConverter",
     "FioConverter",
     "GbenchConverter",
     "GpuBurnConverter",
@@ -48,7 +45,6 @@ __all__ = [
     "MoeOffloadConverter",
     "NvbandwidthConverter",
     "PromptfooConverter",
-    "PromptstackConverter",
     "Tau2Converter",
     "ThroughputProbeConverter",
     "VllmConverter",
@@ -69,7 +65,6 @@ def get_converter(kind: str) -> Converter:
         "coding-replay": CodingReplayConverter,
         "dense-layout": DenseLayoutConverter,
         "evalscope": EvalScopeConverter,
-        "factual": FactualConverter,
         "fio": FioConverter,
         "gbench": GbenchConverter,
         "guidellm": GuidellmConverter,
@@ -82,7 +77,6 @@ def get_converter(kind: str) -> Converter:
         "mbw": MbwConverter,
         "moe-offload": MoeOffloadConverter,
         "nvbandwidth": NvbandwidthConverter,
-        "promptstack": PromptstackConverter,
         "promptfoo": PromptfooConverter,
         "tau2": Tau2Converter,
         "throughput-probe": ThroughputProbeConverter,
