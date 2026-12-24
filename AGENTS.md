@@ -8,6 +8,29 @@ human-facing overview, install instructions, and contribution guide see
 [`README.md`](README.md), [`CONTRIBUTING.md`](CONTRIBUTING.md), and
 [`docs/architecture.md`](docs/architecture.md).
 
+## Before you run anything
+
+These rules beat every other rule in this repository, the required suites included.
+
+1. **Write the expectation first.** Note the score you expect from each model, where that number comes from, and
+   which decision each result would change. No expectation or no decision means no run. Stop as soon as the
+   decision is clear: good enough is plenty.
+2. **Never run a saturated test.** When you expect most models at 90% or higher, the test separates nothing. A test is
+   also useless when the gap you expect is smaller than its number of tasks can prove.
+3. **Public benchmarks don't decide.** Model makers have the same tasks and can tune for them. Use published scores to
+   pick candidates. Don't spend hours of machine time on repeating them.
+4. **Our own tasks decide.** Build them from the work we do most often, in the share in which we do it. Take real merged
+   changes that are newer than the model, and replace old tasks with new ones regularly. Keep the set small, and use it
+   first to check changes to the automated coding: a new model, prompt or tool.
+5. **Five levels: easy, medium, hard, extra hard, impossible.** Measured solve rates set the level, not a guess. Run a
+   model only on the levels where you expect it between 10% and 90%. An impossible task needs a reference solution that
+   passes; try it once with each new model.
+6. **Task texts, tests and solutions stay private.** Publish only scores, level and type of work. A published task is
+   used up.
+7. **No runner, grader or task format of our own.** Use [Harbor](https://github.com/harbor-framework/harbor) and
+   maintained open-source tools as they are. A task checks the result with the tools of its trade, such as `pytest`,
+   `ansible-lint` or `tofu test`.
+
 ## Project overview
 
 Benchmark harness for MLX-quantized and locally-hosted LLMs on Apple Silicon.
@@ -120,7 +143,9 @@ read it before running anything. The essentials an agent must not get wrong:
 - **Required suite set for "fully benchmarked":** `throughput`, `coding`,
   `math-hard`, `reasoning`, `tool-calling`. A model is not complete in
   [`RANKINGS.md`](RANKINGS.md) until all five have a published shard (or one
-  suite is decisive enough to disqualify a role).
+  suite is decisive enough to disqualify a role). A suite that is saturated for
+  the model doesn't count as required; see
+  [Before you run anything](#before-you-run-anything).
 - **Host constraints:**
   - MacBook `llama-swap` caps at `concurrencyLimit=4` (nix-ai#1190; was 2) →
     **`MLX_EVAL_CONCURRENT` must equal the deployed cap** or lm-eval 0.4.11 crashes (`Session is closed`) on a 429 burst.
