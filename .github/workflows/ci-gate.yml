@@ -20,6 +20,8 @@
 #                         so the space viewer suite is otherwise never run.
 #   dry-run-publish    -> builds the wheel and exercises the HF publisher CLI
 #                         against a local synthetic Hub registry.
+#   task-check         -> lints the Harbor tasks in `tasks/`; the reference
+#                         solution must earn reward 1 and an idle agent 0.
 #
 # To add a STANDARD check, prefer enabling a toggle on the org `_ci-gate.yml`
 # call below. Add a bespoke job only when the org gate genuinely cannot cover it,
@@ -52,6 +54,7 @@ jobs:
       schema: ${{ steps.filter.outputs.schema }}
       publisher: ${{ steps.filter.outputs.publisher }}
       space: ${{ steps.filter.outputs.space }}
+      tasks: ${{ steps.filter.outputs.tasks }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4
@@ -74,6 +77,9 @@ jobs:
               - 'src/mlx_benchmarks/**'
               - 'pyproject.toml'
               - 'uv.lock'
+            tasks:
+              - 'tasks/**'
+              - '.github/workflows/ci-gate.yml'
 
   # ============================================================================
   # STANDARD CHECKS — delegated to the org orchestrator. This covers ruff
@@ -81,7 +87,7 @@ jobs:
   # py3.13-only matrix), pip-audit, OSV, zizmor, markdown lint, and file size.
   # ============================================================================
   gate:
-    needs: [changes, schema-validate, space-viewer-test, dry-run-publish]
+    needs: [changes, schema-validate, space-viewer-test, dry-run-publish, task-check]
     # Always runs, even on cancellation, so a failed or cancelled job fails `gate / Merge Gate`.
     if: ${{ always() }}
     permissions:
@@ -118,7 +124,7 @@ jobs:
           - '**.md'
           - '.markdownlint*'
       caller_jobs: ${{ toJSON(needs) }}
-      caller_allowed_skips: schema-validate,space-viewer-test,dry-run-publish
+      caller_allowed_skips: schema-validate,space-viewer-test,dry-run-publish,task-check
 
   # ============================================================================
   # BESPOKE CHECKS — not covered by the org gate (see header).
@@ -189,3 +195,33 @@ jobs:
           uv pip install --python .venv-install/bin/python dist/*.whl
       - name: Dry-run publish against local synthetic Hub metadata
         run: .venv-install/bin/python scripts/dry_run_publish_smoke.py
+
+  task-check:
+    name: Task Check
+    needs: changes
+    if: needs.changes.outputs.tasks == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+      - name: Lint and prove every task
+        run: |
+          # renovate: datasource=pypi depName=harbor
+          HARBOR_VERSION="0.28.0"
+          harbor() { uvx --python 3.13 --from "harbor==$HARBOR_VERSION" harbor "$@"; }
+          harbor lint tasks/*/*/
+          for area in tasks/*/; do
+            name=$(basename "$area")
+            for arm in oracle:1 nop:0; do
+              job="$name-${arm%:*}"
+              harbor run --yes --path "$area" --agent "${arm%:*}" --n-concurrent 4 --jobs-dir "$RUNNER_TEMP/jobs" --job-name "$job"
+              jq -e --argjson reward "${arm#*:}" --argjson tasks "$(find "$area" -name task.toml | wc -l)" \
+                '.stats | .n_errored_trials == 0 and .n_completed_trials == $tasks
+                  and ([.evals[].reward_stats.reward | to_entries[] | select((.key | tonumber) != $reward)] == [])' \
+                "$RUNNER_TEMP/jobs/$job/result.json"
+            done
+          done
