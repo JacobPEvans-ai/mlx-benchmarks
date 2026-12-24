@@ -15,6 +15,5 @@ python -m logmerge OUTPUT INPUT...
 - `logmerge.cli.main(argv)` runs the command with arguments after the program name and returns the exit code.
 - `logmerge.merge_files(output_path, input_paths)` performs the merge and returns the exit code.
 
-Each JSON-lines event has a `ts` timestamp string and an `event_id` string.
-Lines that cannot be parsed or lack those fields are written to
-`OUTPUT.rejected`.
+Each JSON-lines event has a `ts` timestamp string and an `event_id` string. Lines that cannot be parsed or
+lack those fields are written to `OUTPUT.rejected`.
