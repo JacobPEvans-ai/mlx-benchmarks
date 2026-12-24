@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.86.1](https://github.com/JacobPEvans-ai/mlx-benchmarks/compare/v0.86.0...v0.86.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* **vllm:** record the true run window and accept oMLX as an engine ([#583](https://github.com/JacobPEvans-ai/mlx-benchmarks/issues/583)) ([b8f55d1](https://github.com/JacobPEvans-ai/mlx-benchmarks/commit/b8f55d165ee145fe50abf565d2f1d62a76690bbf))
+
 ## [0.86.0](https://github.com/JacobPEvans-ai/mlx-benchmarks/compare/v0.85.0...v0.86.0) (2026-12-24)
 
 
