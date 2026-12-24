@@ -13,13 +13,15 @@ human-facing overview, install instructions, and contribution guide see
 These rules beat every other rule in this repository, the required suites included.
 
 1. **Write the expectation first.** Note the score you expect from each model, where that number comes from, and
-   which decision each result would change. No expectation or no decision means no run.
+   which decision each result would change. No expectation or no decision means no run. Stop as soon as the
+   decision is clear: good enough is plenty.
 2. **Never run a saturated test.** When you expect most models at 90% or higher, the test separates nothing. A test is
    also useless when the gap you expect is smaller than its number of tasks can prove.
 3. **Public benchmarks don't decide.** Model makers have the same tasks and can tune for them. Use published scores to
    pick candidates. Don't spend hours of machine time on repeating them.
 4. **Our own tasks decide.** Build them from the work we do most often, in the share in which we do it. Take real merged
-   changes that are newer than the model, and replace old tasks with new ones regularly.
+   changes that are newer than the model, and replace old tasks with new ones regularly. Keep the set small, and use it
+   first to check changes to the automated coding: a new model, prompt or tool.
 5. **Five levels: easy, medium, hard, extra hard, impossible.** Measured solve rates set the level, not a guess. Run a
    model only on the levels where you expect it between 10% and 90%. An impossible task needs a reference solution that
    passes; try it once with each new model.
