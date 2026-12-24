@@ -1,0 +1,28 @@
+schema_version = "1.4"
+artifacts = ["/app/logmerge"]
+
+[task]
+name = "mlx-benchmarks/merge-large-logs"
+description = "Repair logmerge so it merges sorted JSON-lines inputs in real time order, removes duplicate event IDs, preserves lines, and stays under 80 MB of memory."
+keywords = ["python", "files"]
+
+[metadata]
+difficulty = "medium"
+category = "python"
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 2
+memory_mb = 2048
+
+[agent]
+timeout_sec = 1200.0
+user = "agent"
+
+[verifier]
+timeout_sec = 180.0
+environment_mode = "separate"
+
+[verifier.environment]
+cpus = 2
+memory_mb = 2048
