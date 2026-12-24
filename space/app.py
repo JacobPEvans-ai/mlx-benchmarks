@@ -886,7 +886,7 @@ def add_evidence_metadata(
 
 ITEM_NAME = re.compile(r"test_\d+(?:_assertion_\d+)?\Z", re.IGNORECASE)
 AGGREGATE_METRICS = frozenset(
-    {"accuracy", "exact_match", "pass_at_1_mean", "pass_at_1_rate", "pass_rate", "score"}
+    {"accuracy", "exact_match", "mean_reward", "pass_at_1_mean", "pass_at_1_rate", "pass_rate", "score"}
 )
 THROUGHPUT_OUTPUT_METRIC = "throughput_output_toks_per_s"
 BAR_LABEL_LIMIT = 150
@@ -1312,7 +1312,10 @@ def top_metric(df: pd.DataFrame, suite: str, task: str) -> str | None:
         return None
     if suite == "throughput" and THROUGHPUT_OUTPUT_METRIC in sub["metric"].values:
         return THROUGHPUT_OUTPUT_METRIC
-    return str(sub.groupby("metric")["model"].nunique().idxmax())
+    models = sub.groupby("metric")["model"].nunique()
+    tied = models.index[models == models.max()]
+    # Between metrics with equally many models, a score says more than a count.
+    return str(next((metric for metric in tied if metric in AGGREGATE_METRICS), tied[0]))
 
 
 def best_default(df: pd.DataFrame) -> tuple[str | None, str | None, str | None]:
