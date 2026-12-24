@@ -108,8 +108,6 @@ and **agentic** (`tool-calling` via [`harness/agentic/run.py`](harness/agentic/r
 
 [Standards](docs/benchmark-standards.md).
 
-Agent tasks for everyday platform work are in [`tasks/`](tasks/README.md).
-
 Speed and intelligence weigh equally; see
 [`power_limit_w`](docs/nvidia-campaign.md).
 
@@ -128,7 +126,6 @@ Speed and intelligence weigh equally; see
 ├── configs/                  <- one runbook per (tool, suite); see LAYOUT.md
 │                                (one per suite, plus shootout/)
 ├── harness/                  <- standalone PEP 723 runners, per suite
-├── tasks/                    <- agent tasks in Harbor's native format, per area
 ├── scripts/                  <- schema validator
 ├── space/                    <- Gradio viewer (deployed to HF Space)
 ├── docs/                     <- RUNBOOK.md, architecture.md, schema.md, faq.md, journal/
