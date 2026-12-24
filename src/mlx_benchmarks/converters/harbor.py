@@ -58,7 +58,8 @@ def read_harbor_job(job_dir: Path) -> dict[str, Any]:
 
     trials: list[dict[str, Any]] = []
     for child in sorted(job_dir.iterdir()):
-        if not child.is_dir():
+        # Harbor keeps its cache of regraded trials in the hidden directory `.sources`.
+        if not child.is_dir() or child.name.startswith("."):
             continue
         if not (child / "result.json").is_file():
             raise ValueError(f"Harbor trial directory {child.name} has no result.json")

@@ -139,6 +139,14 @@ def test_broken_trial_is_counted_and_excluded_from_the_mean(tmp_path: Path) -> N
     assert _one(envelope, "task_passes", task=FAILING_TASK)["value"] == 0.0
 
 
+def test_hidden_cache_directory_is_not_a_trial(tmp_path: Path) -> None:
+    job_dir = tmp_path / "job"
+    shutil.copytree(FIXTURE, job_dir)
+    (job_dir / ".sources").mkdir()
+
+    assert len(read_harbor_job(job_dir)["trials"]) == 2
+
+
 def test_missing_or_malformed_result_files_raise_clear_errors(tmp_path: Path) -> None:
     missing_result = tmp_path / "missing-result"
     shutil.copytree(FIXTURE, missing_result)
