@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.90.0](https://github.com/JacobPEvans-ai/mlx-benchmarks/compare/v0.89.0...v0.90.0) (2026-12-24)
+
+
+### Features
+
+* decide whether a benchmark is worth running before it starts ([#596](https://github.com/JacobPEvans-ai/mlx-benchmarks/issues/596)) ([4f04442](https://github.com/JacobPEvans-ai/mlx-benchmarks/commit/4f04442aeb897a576fd133f136aecfde527edf94))
+
 ## [0.89.0](https://github.com/JacobPEvans-ai/mlx-benchmarks/compare/v0.88.0...v0.89.0) (2026-12-24)
 
 
