@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.87.0](https://github.com/JacobPEvans-ai/mlx-benchmarks/compare/v0.86.1...v0.87.0) (2026-12-24)
+
+
+### Features
+
+* **index:** accept scored oMLX runs and index every published run ([#584](https://github.com/JacobPEvans-ai/mlx-benchmarks/issues/584)) ([bf3565e](https://github.com/JacobPEvans-ai/mlx-benchmarks/commit/bf3565e6a26b652ca50fb6ecac9ce0a66357665b))
+
 ## [0.86.1](https://github.com/JacobPEvans-ai/mlx-benchmarks/compare/v0.86.0...v0.86.1) (2026-12-24)
 
 
