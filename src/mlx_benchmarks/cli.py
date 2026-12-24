@@ -27,6 +27,7 @@ from typing import Any, Literal, cast
 
 from mlx_benchmarks.converters import get_converter
 from mlx_benchmarks.converters.base import ConverterContext
+from mlx_benchmarks.converters.harbor import read_harbor_job
 from mlx_benchmarks.converters.inspect_ai import read_inspect_header
 from mlx_benchmarks.converters.nvidia_offload import (
     KV_ENGINE,
@@ -69,6 +70,7 @@ def build_parser() -> argparse.ArgumentParser:
             "gbench",
             "guidellm",
             "gpu-burn",
+            "harbor",
             "inspect-ai",
             "kv-offload",
             "llamacpp-server",
@@ -210,6 +212,8 @@ def main(argv: list[str] | None = None) -> int:
             raw = _read_moe_csv(args.results_json)
         elif args.kind == "inspect-ai":
             raw = read_inspect_header(args.results_json)
+        elif args.kind == "harbor":
+            raw = read_harbor_job(args.results_json)
         elif args.results_json.suffix in (".txt", ".log"):
             raw = {"output": args.results_json.read_text(newline="")}  # keep gpu-burn's CRs
         elif args.results_json.suffix == ".jsonl":
@@ -223,7 +227,11 @@ def main(argv: list[str] | None = None) -> int:
         log.error("%s is not valid JSON: %s", args.results_json, exc)
         return 2
     except ValueError as exc:
-        label = "a valid Inspect .eval log" if args.kind == "inspect-ai" else "valid input"
+        labels = {
+            "harbor": "a valid Harbor job directory",
+            "inspect-ai": "a valid Inspect .eval log",
+        }
+        label = labels.get(args.kind, "valid input")
         log.error("%s is not %s: %s", args.results_json, label, exc)
         return 2
 

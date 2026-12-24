@@ -19,6 +19,7 @@ import pytest
 from mlx_benchmarks.cli import build_parser
 from mlx_benchmarks.converters import get_converter
 from mlx_benchmarks.converters.base import ConverterContext
+from mlx_benchmarks.converters.harbor import read_harbor_job
 from mlx_benchmarks.envelope import validate_envelope
 from mlx_benchmarks.publish import envelope_to_rows
 
@@ -103,6 +104,7 @@ RAW_BY_KIND: dict[str, tuple[str, Callable[[pytest.FixtureRequest], Any]]] = {
     "gbench": ("reasoning", lambda _: _gbench()),
     "gpu-burn": ("gpu-burn", lambda r: r.getfixturevalue("gpu_burn_sample")),
     "guidellm": ("throughput", lambda r: r.getfixturevalue("guidellm_report")),
+    "harbor": ("agentic", lambda _: read_harbor_job(Path(__file__).parent / "fixtures" / "harbor_job")),
     "inspect-ai": (
         "reasoning",
         lambda _: {
