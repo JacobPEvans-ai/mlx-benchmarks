@@ -403,12 +403,21 @@ def test_wait_for_slot_never_lets_one_request_outlive_the_budget(monkeypatch: An
     # A single request must not outlive the whole budget — that is precisely how
     # a 120s timeout under a 60-attempt loop turned into hours of silent stall.
     seen: list[float] = []
+    now = 0.0
+
+    def tick() -> float:
+        nonlocal now
+        now += 0.05
+        return now
 
     def capture(*_a: object, **kwargs: Any) -> None:
         seen.append(float(kwargs["timeout"]))
         raise runner.urllib.error.URLError("refused")
 
     monkeypatch.setattr(runner.urllib.request, "urlopen", capture)
+    # Fake clock: a 0.2s real budget can expire before the first attempt under load.
+    monkeypatch.setattr(runner.time, "monotonic", tick)
+    monkeypatch.setattr(runner.time, "sleep", lambda _s: None)
     runner.wait_for_slot("http://x/v1", "m", deadline_s=0.2, interval_s=0.05, request_timeout_s=30.0)
     assert seen, "no request was attempted"
     assert max(seen) <= 0.2
