@@ -1,0 +1,39 @@
+{
+    "schema_version": 1,
+    "id": "6f1c2b6a-9d3e-4c7b-8a5f-2e9d0c4b7a13",
+    "started_at": "2026-12-22T14:00:00Z",
+    "updated_at": "2026-12-22T14:12:30Z",
+    "finished_at": "2026-12-22T14:12:30Z",
+    "n_total_trials": 2,
+    "stats": {
+        "n_completed_trials": 2,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "oracle__mlx-community/Qwen3-Coder-30B-A3B-Instruct-4bit__terminal-bench/terminal-bench": {
+                "n_trials": 2,
+                "n_errors": 0,
+                "metrics": [],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "1.0": [
+                            "interleaved-vigenere__hv9k2mp"
+                        ],
+                        "0.0": [
+                            "html-js-filter__q7rt4wn"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null
+    }
+}

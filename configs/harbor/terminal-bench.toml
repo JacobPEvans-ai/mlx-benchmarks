@@ -1,0 +1,87 @@
+# Harbor / Terminal-Bench — agentic terminal-use benchmark.
+#
+# Harbor (harbor-framework/harbor) runs the jobs; this repo only converts the job
+# directory it writes (`--kind harbor`). Terminal-Bench 4.1 is the task dataset:
+# name and version come from the dataset's own tasks/dataset.toml at tag v4.1.0
+# (https://github.com/harbor-framework/terminal-bench/blob/v4.1.0/tasks/dataset.toml),
+# and the release notes give the same run command
+# (https://github.com/harbor-framework/terminal-bench/releases/tag/v4.1.0):
+# `harbor run -d terminal-bench/terminal-bench@4.1.0`.
+#
+# Discrepancy to know about: the v4.1.0 release-notes command resolves through
+# Harbor's dataset registry/Hub; the git registries reachable from this runtime
+# carry only terminal-bench@2.0. If `-d` cannot resolve 4.1.0 from your network,
+# pin the dataset checkout with `--path <terminal-bench checkout>/tasks` instead
+# of changing the version.
+#
+# One job directory per run; each publishes as its own envelope.
+
+[matrix]
+# Full Terminal-Bench 4.1 pass: 66 tasks at tag v4.1.0.
+n_samples = 1
+n_concurrent = 4
+
+[user]
+# None: Terminal-Bench tasks are single-turn agent tasks; there is no simulated
+# user. The [user] block exists only to keep the runbook shape uniform.
+
+[run]
+# Placeholders, supplied per arm by the consumer:
+#   $MODEL          served model id, as the endpoint advertises it
+#   $BASE_URL       OpenAI-compatible endpoint root, including /v1
+#   $N_CONCURRENT   [matrix].n_concurrent — parallel trials across the job
+#   $K              [matrix].n_samples — trials per task
+#   $RUN_NAME       --job-name; Harbor writes jobs/$RUN_NAME/ as the job directory
+#
+# Agent: mini-swe-agent, the neutral agent behind the published Terminal-Bench 4.1
+# scores (https://www.vals.ai/benchmarks/terminal-bench-4-1). Changing the agent
+# makes arms incomparable; the converter publishes agent name and version from each
+# trial's agent_info.
+#
+# The endpoint must serve $MODEL. If it needs no API key, point
+# --api-key-name at an env var holding any non-empty value.
+command = """
+harbor run \
+  --dataset terminal-bench/terminal-bench@4.1.0 \
+  --agent mini-swe-agent \
+  --model $MODEL \
+  --base-url $BASE_URL \
+  --api-format openai_chat_completions \
+  --n-concurrent $N_CONCURRENT \
+  --n-samples $K \
+  --env docker \
+  --job-name $RUN_NAME \
+  -o jobs
+"""
+
+[run.smoke]
+# One known task, one trial: confirms the endpoint and the agent before the
+# full run. interleaved-vigenere is a small deterministic task in the 4.1.0 set.
+command = """
+harbor run \
+  --dataset terminal-bench/terminal-bench@4.1.0 \
+  --agent mini-swe-agent \
+  --model $MODEL \
+  --base-url $BASE_URL \
+  --api-format openai_chat_completions \
+  --include-task-name interleaved-vigenere \
+  --n-concurrent 1 \
+  --n-samples 1 \
+  --env docker \
+  --job-name $RUN_NAME-smoke \
+  -o jobs
+"""
+
+[publish]
+# $JOB_DIR is jobs/$RUN_NAME — the Harbor job directory (config.json +
+# result.json + one subdirectory per trial). Harbor is not a dependency of this
+# repo; the converter reads those files as plain JSON.
+# Dry-run first: it reads Hub metadata for the model and needs
+# --published-metadata. `agentic` is the suite for Harbor rows (schema.json has
+# no terminal-bench suite; tau2 rows use the same suite).
+command = """
+mlx-bench-publish $JOB_DIR \
+  --kind harbor --suite agentic \
+  --model $MODEL \
+  --published-metadata $PUBLISHED_METADATA
+"""

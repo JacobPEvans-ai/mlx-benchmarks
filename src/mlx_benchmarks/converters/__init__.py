@@ -12,6 +12,7 @@ from mlx_benchmarks.converters.fio import FioConverter
 from mlx_benchmarks.converters.gbench import GbenchConverter
 from mlx_benchmarks.converters.gpu_burn import GpuBurnConverter
 from mlx_benchmarks.converters.guidellm import GuidellmConverter
+from mlx_benchmarks.converters.harbor import HarborConverter
 from mlx_benchmarks.converters.inspect_ai import InspectAIConverter
 from mlx_benchmarks.converters.llamacpp_server import LlamaCppServerConverter
 from mlx_benchmarks.converters.lm_eval import LmEvalConverter
@@ -38,6 +39,7 @@ __all__ = [
     "GbenchConverter",
     "GpuBurnConverter",
     "GuidellmConverter",
+    "HarborConverter",
     "InspectAIConverter",
     "KvOffloadConverter",
     "LlamaCppServerConverter",
@@ -72,6 +74,7 @@ def get_converter(kind: str) -> Converter:
         "gbench": GbenchConverter,
         "guidellm": GuidellmConverter,
         "gpu-burn": GpuBurnConverter,
+        "harbor": HarborConverter,
         "inspect-ai": InspectAIConverter,
         "llamacpp-server": LlamaCppServerConverter,
         "lm-eval": LmEvalConverter,
