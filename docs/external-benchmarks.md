@@ -78,6 +78,21 @@ weakest possible check wearing the costume of one.
 configuration surface has no external prior at all, which is worth stating
 plainly rather than substituting a Terraform number for it.
 
+## Task age and contamination
+
+A model may have seen any task that was public before its training data ended.
+Compare the release date below with the knowledge cutoff on the model card and
+record the outcome in `campaign_dimensions.quality.contamination_note`. When the
+card states no cutoff, say so: tasks older than the model then count as possibly
+seen.
+
+| Suite | Tasks released | Reference solutions |
+| --- | --- | --- |
+| [codeskills-bench 1.0.0](https://hub.harborframework.com/datasets/nvats/codeskills-bench) | 2026-04-18 | [public](https://github.com/namanvats/codeskills-bench) |
+| [BigCodeBench-Hard](https://huggingface.co/datasets/bigcode/bigcodebench-hard) | 2024-06, in [BigCodeBench](https://arxiv.org/abs/2406.15877) | public, in the dataset |
+| [Terminal-Bench 4.1](https://github.com/harbor-framework/terminal-bench/releases/tag/v4.1.0) | 2026-11-03; 4.0 on 2026-08-26 | public, in the task folders |
+| Tool calling ([`harness/agentic`](../harness/agentic/run.py)) | 2026-07-08 | none, only the form of each call is scored |
+
 ## Using this file
 
 When picking arms or designing a suite, read this for *what to probe*. Then
