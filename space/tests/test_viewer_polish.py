@@ -61,6 +61,15 @@ def test_throughput_default_prefers_output_tokens_in_both_modes() -> None:
     assert app.top_metric(eval_rows, "framework-eval", "promptfoo-aggregate") == "score"
 
 
+def test_default_metric_prefers_a_score_over_a_count() -> None:
+    metrics = ("broken_trials", "mean_reward", "n_tasks", "task_passes")
+    rows = pd.DataFrame(
+        [{"suite": "agentic", "name": "harbor", "metric": metric, "model": "m/a"} for metric in metrics]
+    )
+
+    assert app.top_metric(rows, "agentic", "harbor") == "mean_reward"
+
+
 def test_default_evidence_is_scored_and_mode_frames_keep_dataset_counts(monkeypatch) -> None:
     rows = pd.DataFrame(
         [

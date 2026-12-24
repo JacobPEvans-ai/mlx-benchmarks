@@ -21,6 +21,10 @@ Aggregation follows Harbor 0.28.0 (harbor-framework/harbor):
 - A trial counts as passed when its reward is within 1e-6 of 1 (the tau2
   converter's tolerance for the same reward convention).
 
+Harbor computes no uncertainty, so the converter adds the sample count, the
+standard error and a 95% interval of ``mean_reward`` to
+``campaign_dimensions.quality``.
+
 Dataset name and version come from the job config's ``datasets`` entry; agent
 name and version from each trial's ``agent_info``. Prompt and completion token
 counts are published only when Harbor recorded them (``agent_result`` token
@@ -36,7 +40,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
-from mlx_benchmarks.converters.base import ConverterContext, apply_optional_fields
+from mlx_benchmarks.converters.base import ConverterContext, add_score_quality, apply_optional_fields
 from mlx_benchmarks.envelope import Envelope, Result, System
 
 RESULT_NAME = "harbor"
@@ -220,7 +224,8 @@ class HarborConverter:
             "results": results,
             "errors": errors,
         }
-        return apply_optional_fields(envelope, ctx)
+        envelope = apply_optional_fields(envelope, ctx)
+        return add_score_quality(envelope, [(_task_name(trial), reward) for trial, reward in graded])
 
 
 def _read_json_object(path: Path, label: str) -> dict[str, Any]:

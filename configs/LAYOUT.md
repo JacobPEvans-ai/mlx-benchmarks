@@ -68,6 +68,8 @@ configs/
 │   └── tasks.json            # in-repo runner: harness/coding-replay/run.py
 ├── tau2/
 │   └── tau2.toml             # upstream `tau2 run` (tau2-bench); one run per domain -> --kind tau2
+├── bigcodebench/
+│   └── bigcodebench-hard.toml # upstream `bigcodebench` generate + evaluate -> --kind bigcodebench
 ├── harbor/
 │   └── terminal-bench.toml   # upstream `harbor run` (Terminal-Bench 4.1); one job dir per run -> --kind harbor
 └── shootout/
@@ -123,8 +125,10 @@ The repo owns conversion after a supported run: `vllm bench serve` output uses
 the existing `--kind vllm` converter; `gbench` `summary.json` output uses
 `--kind gbench` (retaining `--kind throughput-probe` for historical shards only); lm-eval
 JSON uses `--kind lm-eval`; the `results.json` from `tau2 run` uses `--kind tau2`
-([tau2 guide](../docs/tau2.md)); and a Harbor job directory from `harbor run` uses
-`--kind harbor` ([runbook](harbor/terminal-bench.toml)). `llama-bench -o json` and
+([tau2 guide](../docs/tau2.md)); a Harbor job directory from `harbor run` uses
+`--kind harbor` ([runbook](harbor/terminal-bench.toml)); and the `*_eval_results.json`
+from `bigcodebench.evaluate` uses `--kind bigcodebench`
+([runbook](bigcodebench/bigcodebench-hard.toml)). `llama-bench -o json` and
 `mlx_lm.benchmark` produce raw stdout diagnostics only; no existing converter
 accepts either format. The campaign recipes do not claim those native outputs
 as envelope data. The llama.cpp native rows use the source procedure's 512 and

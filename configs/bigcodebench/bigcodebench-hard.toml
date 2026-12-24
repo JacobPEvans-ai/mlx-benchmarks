@@ -1,0 +1,57 @@
+# BigCodeBench-Hard: 148 Python tasks built on real libraries, scored by unit tests.
+#
+# Upstream (bigcode-project/bigcodebench, PyPI bigcodebench 0.2.5) writes the answers
+# and scores them; this repo only converts its result file (`--kind bigcodebench`).
+
+[run]
+# Placeholders, supplied by the consumer:
+#   $MODEL      served model id, as the endpoint advertises it
+#   $BASE_URL   OpenAI-compatible endpoint root, including /v1
+#   $RUN_NAME   directory for the answers of one run
+#   $RANGE      positions in the set, not task numbers: 0-148 for all tasks
+#   $TEMPERATURE, $MAX_OUTPUT_TOKENS   sampling settings of the arm
+#
+# One call sends one request at a time. For more, start several calls with their own
+# $RANGE. A repeated call skips the tasks that already have an answer. The client
+# repeats a request that has no answer after 600 s, without end, so choose
+# $MAX_OUTPUT_TOKENS to fit the speed of the model. It always sends top_p 0.95.
+command = """
+OPENAI_API_KEY=unused uvx --python 3.12 --from bigcodebench==0.2.5 bigcodebench.generate \
+  --model $MODEL --split complete --subset hard \
+  --backend openai --base_url $BASE_URL \
+  --temperature $TEMPERATURE --max_new_tokens $MAX_OUTPUT_TOKENS \
+  --bs 1 --n_samples 1 --id_range $RANGE --root $RUN_NAME/$RANGE
+"""
+
+[score]
+# Scores on upstream's public service, the default of `bigcodebench.evaluate`. It
+# receives the task ids and the code; HF_HUB_DISABLE_IMPLICIT_TOKEN keeps a saved
+# Hugging Face token out of the request. `--execution local` runs the code on this
+# machine instead; use it only inside upstream's container.
+#
+# The first command joins the answer files. It leaves out tasks 101 and 590, whose
+# reference solutions do not pass on the service. The second scores exactly the tasks
+# in the joined file. The single quotes around the ids are part of the value: without
+# them the tool reads the ids as a list and finds no task.
+command = """
+cat $RUN_NAME/*/*.jsonl |
+  jq -c 'select(.task_id | IN("BigCodeBench/101", "BigCodeBench/590") | not) | {task_id, solution}' \
+  > $RUN_NAME.jsonl
+HF_HUB_DISABLE_IMPLICIT_TOKEN=1 uvx --python 3.12 --from bigcodebench==0.2.5 bigcodebench.evaluate \
+  --split complete --subset hard --samples $RUN_NAME.jsonl --pass_k 1 \
+  --selective_evaluate "'$(jq -r '.task_id | split("/")[1]' $RUN_NAME.jsonl | sort -un | paste -sd, -)'"
+"""
+
+[publish]
+# The result file names neither the model nor the time of the run nor the scorer.
+#   $SCORER_REVISION   `sha` in https://huggingface.co/api/spaces/bigcode/bigcodebench-evaluator
+# Dry-run first (add --dry-run).
+command = """
+mlx-bench-publish ${RUN_NAME}_eval_results.json \
+  --kind bigcodebench --suite coding --model $MODEL \
+  --tag split=complete --tag subset=hard --tag excluded_tasks=101,590 \
+  --tag scorer=bigcode/bigcodebench-evaluator@$SCORER_REVISION \
+  --tag temperature=$TEMPERATURE --tag top_p=0.95 \
+  --timestamp $RUN_STARTED_AT \
+  --published-metadata $PUBLISHED_METADATA
+"""
