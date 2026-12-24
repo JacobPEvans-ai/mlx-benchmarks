@@ -366,10 +366,6 @@ def _dataset(config: dict[str, Any]) -> tuple[str, str]:
                 if isinstance(name, str) and name:
                     version = entry.get("version") or entry.get("ref")
                     return name, str(version) if version else "unstated"
-                path = entry.get("path")
-                if isinstance(path, str) and path:
-                    # `harbor run --path tasks/python` has no dataset name; two parts name it without the host's folders.
-                    return "/".join(Path(path).parts[-2:]), "unstated"
     raise ValueError("harbor job config has no named dataset")
 
 
