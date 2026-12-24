@@ -105,9 +105,8 @@ To benchmark **any** model on either Apple Silicon host, follow
 and **agentic** (`tool-calling` via [`harness/agentic/run.py`](harness/agentic/run.py))
 — a model is "fully benchmarked" with a published shard for each.
 
-[Standards](docs/benchmark-standards.md). Before every run, write down the score you
-expect from each model, and do not start a suite where most models are expected to
-reach 90% or higher.
+[Standards](docs/benchmark-standards.md). Read
+[Before you run anything](AGENTS.md#before-you-run-anything) first.
 
 Speed and intelligence weigh equally; see
 [`power_limit_w`](docs/nvidia-campaign.md).

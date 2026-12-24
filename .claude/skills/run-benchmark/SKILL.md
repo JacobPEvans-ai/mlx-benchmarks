@@ -8,6 +8,11 @@ description: Use when about to benchmark an MLX or locally-served model on this 
 The full any-model-any-host procedure is [`docs/RUNBOOK.md`](../../../docs/RUNBOOK.md).
 Read it before running anything — this skill is the checklist, not a replacement.
 
+## First
+
+Follow [Before you run anything](../../../AGENTS.md#before-you-run-anything). It decides whether a run happens at all,
+and it beats the list below.
+
 ## Do not get these wrong
 
 1. **Five suites for "fully benchmarked":** `throughput`, `coding`, `math-hard`,
