@@ -91,6 +91,16 @@ def test_mixed_results_report_mean_and_counts(harbor_raw: dict[str, Any]) -> Non
     assert tags["n_concurrent"] == "2"
 
 
+def test_local_task_folder_is_named_without_the_hosts_folders(harbor_raw: dict[str, Any]) -> None:
+    raw = copy.deepcopy(harbor_raw)
+    raw["config"]["datasets"] = [{"name": None, "path": "/home/someone/clone/tasks/python"}]
+
+    tags = _one(HarborConverter().build_envelope(raw, _ctx()), "mean_reward")["tags"]
+
+    assert tags["dataset"] == "tasks/python"
+    assert tags["dataset_version"] == "unstated"
+
+
 def test_per_task_rows_carry_name_trials_passes_and_duration(harbor_raw: dict[str, Any]) -> None:
     envelope = HarborConverter().build_envelope(harbor_raw, _ctx())
 
