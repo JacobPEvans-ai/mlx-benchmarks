@@ -54,6 +54,23 @@ def test_llamacpp_daily_build_records_release_date_and_latest_status(
     assert envelope_to_rows(envelope)[0][campaign_dimension_column("software", "engine_build")] == "b11459"
 
 
+def test_omlx_version_without_prefix_matches_its_tagged_release(
+    valid_envelope: dict[str, Any], monkeypatch: Any
+) -> None:
+    releases = b'[{"tag_name": "v0.8.9", "published_at": "2026-10-15T10:39:57Z"}]'
+    monkeypatch.setattr(engine_versions, "urlopen", lambda request, *, timeout: io.BytesIO(releases))
+    envelope = _llama_envelope(valid_envelope, "0.8.9")
+    envelope["campaign_dimensions"]["software"]["engine"] = "omlx"
+
+    engine_versions.populate_engine_release_metadata(envelope)
+
+    software = envelope["campaign_dimensions"]["software"]
+    assert (software["engine"], software["engine_version"]) == ("oMLX", "0.8.9")
+    assert software["engine_release_date"] == "2026-10-15"
+    assert software["engine_is_latest_stable"] is True
+    validate_envelope(envelope)
+
+
 def test_llamacpp_stable_release_fills_tagged_build(valid_envelope: dict[str, Any], monkeypatch: Any) -> None:
     monkeypatch.setattr(engine_versions, "urlopen", _urlopen)
     envelope = _llama_envelope(valid_envelope, "v0.7.0")
