@@ -14,3 +14,9 @@ and lags as of 2 runs; one day of runs matures nothing.
 
 Both builds score alike, so the weaker quantization costs nothing measurable here. The weakest suite on both is
 tool-queries.
+
+## One MacBook Pro M4 Max 128GB, oMLX 0.8.9, oQ6e-mtp (2026-12-24)
+
+Under load, one run per cell, read back from the dataset. Total tokens per second on real code with the draft head on:
+390 at 4K input and one request, 515 at four requests, 907 at 32K input and one request. 160 of 160 tool calls are
+valid; with thinking on, the multi-turn track degraded in round 18.
