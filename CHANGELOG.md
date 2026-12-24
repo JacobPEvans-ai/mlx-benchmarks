@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.91.0](https://github.com/JacobPEvans-ai/mlx-benchmarks/compare/v0.90.0...v0.91.0) (2026-12-24)
+
+
+### Features
+
+* **converters:** add score intervals and convert BigCodeBench results ([#595](https://github.com/JacobPEvans-ai/mlx-benchmarks/issues/595)) ([6bafc1c](https://github.com/JacobPEvans-ai/mlx-benchmarks/commit/6bafc1c617889f0eceb4c5a1d460442f3e8757a9))
+
 ## [0.90.0](https://github.com/JacobPEvans-ai/mlx-benchmarks/compare/v0.89.0...v0.90.0) (2026-12-24)
 
 
