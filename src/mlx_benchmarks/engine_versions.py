@@ -23,12 +23,14 @@ ENGINE_SOURCES = {
     "vLLM": ("pypi", "vllm"),
     "SGLang": ("pypi", "sglang"),
     "MLX": ("pypi", "mlx-lm"),
+    "oMLX": ("github", "jundot/omlx"),
 }
 _ENGINE_LABELS = {
     "llama.cpp": "llama.cpp",
     "vllm": "vLLM",
     "sglang": "SGLang",
     "mlx": "MLX",
+    "omlx": "oMLX",
     "strata": "Strata",
 }
 
@@ -167,7 +169,7 @@ def _github_metadata(
     )
 
     selected = next(
-        (release for release in releases if release.get("tag_name") in {version, build}),
+        (release for release in releases if release.get("tag_name") in {version, build, f"v{version}"}),
         None,
     )
     latest_release = next((release for release in stable if release.get("tag_name") == latest), None)

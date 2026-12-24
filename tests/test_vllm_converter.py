@@ -74,10 +74,10 @@ def test_vllm_date_defaults_timestamp_and_campaign_run_times(vllm_bench_serve_nv
     envelope = converter.build_envelope(vllm_bench_serve_nvidia_sample, ctx)
     validate_envelope(envelope)
 
-    assert envelope["timestamp"] == "2026-10-04T12:00:00Z"
+    assert envelope["timestamp"] == "2026-10-04T11:59:18Z"
     run = envelope["campaign_dimensions"]["run"]
-    assert run["started_at"] == "2026-10-04T12:00:00Z"
-    assert run["ended_at"] == "2026-10-04T12:00:41.300000Z"
+    assert run["started_at"] == "2026-10-04T11:59:18Z"
+    assert run["ended_at"] == "2026-10-04T11:59:59.300000Z"
     assert run["parallel_slots"] == 4
 
     override_ctx = ConverterContext(

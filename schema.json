@@ -424,7 +424,7 @@
             "engine": {
               "type": ["string", "null"],
               "description": "Inference engine name.",
-              "enum": ["llama.cpp", "vLLM", "MLX", "SGLang", "Strata", null]
+              "enum": ["llama.cpp", "vLLM", "MLX", "oMLX", "SGLang", "Strata", null]
             },
             "engine_build": {
               "type": ["string", "null"],
