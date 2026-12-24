@@ -221,7 +221,7 @@ jobs:
               harbor run --yes --path "$area" --agent "${arm%:*}" --n-concurrent 4 --jobs-dir "$RUNNER_TEMP/jobs" --job-name "$job"
               jq -e --argjson reward "${arm#*:}" --argjson tasks "$(find "$area" -name task.toml | wc -l)" \
                 '.stats | .n_errored_trials == 0 and .n_completed_trials == $tasks
-                  and ([.evals[].reward_stats.reward | to_entries[] | select((.key | tonumber) != $reward)] == [])' \
+                  and ([.evals[].reward_stats.reward // {} | to_entries[] | select((.key | tonumber) == $reward) | .value[]] | length) == $tasks' \
                 "$RUNNER_TEMP/jobs/$job/result.json"
             done
           done
