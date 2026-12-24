@@ -20,3 +20,10 @@ tool-queries.
 Under load, one run per cell, read back from the dataset. Total tokens per second on real code with the draft head on:
 390 at 4K input and one request, 515 at four requests, 907 at 32K input and one request. 160 of 160 tool calls are
 valid; with thinking on, the multi-turn track degraded in round 18.
+
+The public set `nvats/codeskills-bench` (23 small Python repair tasks, mini-swe-agent, time limits times 4) gives 20 of
+23 solved in the first attempt and 20 of 23 in the second, with a median of 6 and 6.5 added lines per solved task. The
+first attempt is the score. One task failed only in the first attempt, another only in the second.
+
+Not run: `access-control`, because its tasks forbid internet access and Harbor cannot enforce that with Apple
+containers. No ready-made public set was found for Ansible, Cribl or Semaphore.
