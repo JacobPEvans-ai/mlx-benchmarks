@@ -180,6 +180,12 @@ def test_converter_keeps_declared_campaign_dimensions(kind: str, request: pytest
         assert actual_dimensions["run"]["thinking"] is True
         assert actual_dimensions["speed"]["aggregate_output_tokens_per_second"] == pytest.approx(198.2)
         assert envelope["dimension_null_reasons"] == NULL_REASONS
+    elif kind == "harbor":
+        # The measured quality fields join the declared ones and replace none.
+        actual_dimensions = envelope["campaign_dimensions"]
+        assert actual_dimensions["quality"].items() > DIMENSIONS["quality"].items()
+        assert {**actual_dimensions, "quality": DIMENSIONS["quality"]} == DIMENSIONS
+        assert envelope["dimension_null_reasons"] == NULL_REASONS
     else:
         assert envelope["campaign_dimensions"] == DIMENSIONS
         assert envelope["dimension_null_reasons"] == NULL_REASONS
@@ -200,7 +206,7 @@ def test_converter_leaves_dimensions_absent_when_none_are_declared(
         assert "campaign_dimensions" in envelope
         assert "speed" in envelope["campaign_dimensions"]
         assert "dimension_null_reasons" in envelope
-    elif kind == "guidellm":
+    elif kind in {"guidellm", "harbor"}:
         assert "campaign_dimensions" in envelope
         assert "dimension_null_reasons" not in envelope
     else:

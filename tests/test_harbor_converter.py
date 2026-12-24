@@ -139,6 +139,25 @@ def test_broken_trial_is_counted_and_excluded_from_the_mean(tmp_path: Path) -> N
     assert _one(envelope, "task_passes", task=FAILING_TASK)["value"] == 0.0
 
 
+def test_interval_counts_tasks_not_attempts(harbor_raw: dict[str, Any]) -> None:
+    harbor_raw["trials"] *= 2  # a second attempt at each task, with the same outcome
+
+    envelope = HarborConverter().build_envelope(harbor_raw, _ctx())
+    validate_envelope(envelope)
+
+    # 1 of 2 tasks solved: four attempts give the interval of two tasks.
+    assert envelope["campaign_dimensions"]["quality"] == pytest.approx(
+        {
+            "sample_count": 4,
+            "score": 0.5,
+            "standard_error": 0.353553,
+            "confidence_interval_low": 0.094529,
+            "confidence_interval_high": 0.905471,
+        },
+        abs=1e-5,
+    )
+
+
 def test_extra_tags_reach_every_row(harbor_raw: dict[str, Any]) -> None:
     envelope = HarborConverter().build_envelope(harbor_raw, _ctx(extra_tags={"mtp": "on"}))
 

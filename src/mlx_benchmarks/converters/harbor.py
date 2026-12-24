@@ -21,6 +21,10 @@ Aggregation follows Harbor 0.28.0 (harbor-framework/harbor):
 - A trial counts as passed when its reward is within 1e-6 of 1 (the tau2
   converter's tolerance for the same reward convention).
 
+Harbor computes no uncertainty, so the converter adds the sample count, the
+standard error and a 95% interval of ``mean_reward`` to
+``campaign_dimensions.quality``.
+
 Dataset name and version come from the job config's ``datasets`` entry; agent
 name and version from each trial's ``agent_info``. Prompt and completion token
 counts are published only when Harbor recorded them (``agent_result`` token
@@ -32,12 +36,13 @@ from __future__ import annotations
 
 import datetime
 import json
+import math
 from collections import Counter, defaultdict
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 from mlx_benchmarks.converters.base import ConverterContext, apply_optional_fields
-from mlx_benchmarks.envelope import Envelope, Result, System
+from mlx_benchmarks.envelope import CampaignDimensions, Envelope, Result, System
 
 RESULT_NAME = "harbor"
 # A reward within 1e-6 of 1 counts as a pass (same convention as the tau2
@@ -220,7 +225,12 @@ class HarborConverter:
             "results": results,
             "errors": errors,
         }
-        return apply_optional_fields(envelope, ctx)
+        envelope = apply_optional_fields(envelope, ctx)
+        dimensions = cast("CampaignDimensions", dict(envelope.get("campaign_dimensions") or {}))
+        # A quality field the caller declared stays as declared.
+        dimensions["quality"] = {**_score_quality(graded, mean_reward), **(dimensions.get("quality") or {})}
+        envelope["campaign_dimensions"] = dimensions
+        return envelope
 
 
 def _read_json_object(path: Path, label: str) -> dict[str, Any]:
@@ -282,6 +292,29 @@ def _graded_reward(trial: dict[str, Any]) -> float | None:
     # Harbor aggregates a single reward key as its value; for verifiers that
     # record several keys the mean of the keys is the per-trial scalar.
     return sum(values) / len(values)
+
+
+def _score_quality(graded: list[tuple[dict[str, Any], float]], score: float) -> dict[str, Any]:
+    """Sample count, standard error and 95% interval of the mean reward.
+
+    Attempts at one task are not independent. The standard error is therefore
+    clustered by task (https://arxiv.org/abs/2411.00640), and the Wilson interval
+    counts tasks instead of attempts, so repeating a task never narrows it.
+    """
+    deviations: dict[str, float] = defaultdict(float)
+    for trial, reward in graded:
+        deviations[_task_name(trial)] += reward - score
+    n = len(deviations)
+    quality: dict[str, Any] = {"sample_count": len(graded), "score": score}
+    if n > 1:  # one task shows no spread between tasks
+        quality["standard_error"] = math.hypot(*deviations.values()) / len(graded)
+    if all(0 <= reward <= 1 for _, reward in graded):
+        z = 1.96
+        center = (score + z**2 / (2 * n)) / (1 + z**2 / n)
+        half = z * math.sqrt(score * (1 - score) / n + z**2 / (4 * n**2)) / (1 + z**2 / n)
+        quality["confidence_interval_low"] = max(center - half, 0.0)
+        quality["confidence_interval_high"] = min(center + half, 1.0)
+    return quality
 
 
 def _exception_types(trial: dict[str, Any]) -> list[str]:
