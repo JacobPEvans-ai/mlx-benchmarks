@@ -34,12 +34,14 @@ REQUIRED_FIELDS = {
 VALID_STATUSES = {"scored", "experimental", "invalid", "recovered"}
 CANONICAL_MACHINES = {
     "Mac Studio M4 Max 128GB",
+    "MacBook Pro M4 Max 128GB",
     "RTX PRO 6000 Max-Q 96GB",
     "RTX 4080 SUPER 16GB",
     "2x Apple M4 Max 128GB (Thunderbolt RDMA)",
 }
 RUN_DATE = re.compile(r"^data/run-(\d{4}-\d{2}-\d{2})")
 LLAMA_CPP_VERSION = re.compile(r"b\d+\Z")
+OMLX_VERSION = re.compile(r"\d+\.\d+\.\d+\Z")
 ENGINE_COMMIT = re.compile(r"[0-9a-f]{7,40}\Z")
 BACKFILL_START = datetime.date(2026, 10, 11)
 
@@ -139,10 +141,12 @@ def validate_entries(entries: list[dict[str, object]]) -> None:
             continue
         engine = entry.get("engine")
         version = entry.get("engine_version")
-        if engine not in {"vLLM", "llama.cpp"} or not isinstance(version, str) or not version:
+        if engine not in {"vLLM", "llama.cpp", "oMLX"} or not isinstance(version, str) or not version:
             raise ValueError(f"scored run is missing a normalized engine or version: {path}")
         if engine == "vLLM" and version not in {"0.31.0", "0.32.0"}:
             raise ValueError(f"unsupported vLLM version for {path}: {version!r}")
+        if engine == "oMLX" and not OMLX_VERSION.fullmatch(version):
+            raise ValueError(f"oMLX version must be a stable release for {path}: {version!r}")
         if engine == "llama.cpp":
             if not LLAMA_CPP_VERSION.fullmatch(version):
                 raise ValueError(f"llama.cpp version must use its release tag for {path}: {version!r}")
