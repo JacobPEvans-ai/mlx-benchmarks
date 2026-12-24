@@ -12,7 +12,7 @@ Aggregation follows Harbor 0.28.0 (harbor-framework/harbor):
 - Only trials with a valid reward feed ``mean_reward``. ``reward_valid`` is
   Harbor's own serialized verdict on each trial: false when the verifier
   produced no rewards or a recorded exception's error policy withholds a
-  valid reward — container failures, harness time limits, and connection
+  valid reward — container failures, setup and verifier timeouts, and connection
   errors land here. Broken trials are counted (``broken_trials``) and noted
   in ``errors``; they are never silently dropped and never averaged as zero.
 - A trial's reward is the mean of its verifier reward values. Terminal-Bench
@@ -303,7 +303,7 @@ def _broken_note(broken: list[dict[str, Any]]) -> str:
     detail = ", ".join(f"{kind} x{count}" for kind, count in sorted(counts.items()))
     return (
         f"{len(broken)} broken trial(s) excluded from mean_reward (container failure, harness "
-        f"time limit, connection error, or no valid verifier reward): {detail or 'no recorded exception'}"
+        f"setup or verifier timeout, connection error, or no valid verifier reward): {detail or 'no recorded exception'}"
     )
 
 
