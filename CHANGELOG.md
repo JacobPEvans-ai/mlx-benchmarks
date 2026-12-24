@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.88.0](https://github.com/JacobPEvans-ai/mlx-benchmarks/compare/v0.87.0...v0.88.0) (2026-12-24)
+
+
+### Features
+
+* **index:** list the MacBook Pro runs and empty the pending folder ([#589](https://github.com/JacobPEvans-ai/mlx-benchmarks/issues/589)) ([12d3a13](https://github.com/JacobPEvans-ai/mlx-benchmarks/commit/12d3a138aa96f9ebd5074db456d39077ed745907))
+
 ## [0.87.0](https://github.com/JacobPEvans-ai/mlx-benchmarks/compare/v0.86.1...v0.87.0) (2026-12-24)
 
 
