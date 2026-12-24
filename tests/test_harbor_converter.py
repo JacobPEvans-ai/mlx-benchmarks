@@ -139,6 +139,12 @@ def test_broken_trial_is_counted_and_excluded_from_the_mean(tmp_path: Path) -> N
     assert _one(envelope, "task_passes", task=FAILING_TASK)["value"] == 0.0
 
 
+def test_extra_tags_reach_every_row(harbor_raw: dict[str, Any]) -> None:
+    envelope = HarborConverter().build_envelope(harbor_raw, _ctx(extra_tags={"mtp": "on"}))
+
+    assert {result["tags"].get("mtp") for result in envelope["results"]} == {"on"}
+
+
 def test_hidden_cache_directory_is_not_a_trial(tmp_path: Path) -> None:
     job_dir = tmp_path / "job"
     shutil.copytree(FIXTURE, job_dir)

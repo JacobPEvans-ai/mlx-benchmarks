@@ -126,6 +126,7 @@ class HarborConverter:
             tags["prompt_tokens"] = str(prompt_tokens)
         if completion_tokens is not None:
             tags["completion_tokens"] = str(completion_tokens)
+        tags.update({k: str(v) for k, v in ctx.extra_tags.items()})
 
         passed = sum(1 for _, reward in graded if _is_pass(reward))
         mean_reward = sum(reward for _, reward in graded) / len(graded)
