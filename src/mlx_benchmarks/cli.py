@@ -62,6 +62,7 @@ def build_parser() -> argparse.ArgumentParser:
             "agentic",
             "agentic-partial",
             "bench-serve",
+            "bigcodebench",
             "coding-replay",
             "dense-layout",
             "evalscope",

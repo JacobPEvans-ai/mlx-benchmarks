@@ -4,6 +4,7 @@ from mlx_benchmarks.converters.agentic import AgenticConverter
 from mlx_benchmarks.converters.agentic_partial import AgenticPartialConverter
 from mlx_benchmarks.converters.base import Converter, ConverterContext
 from mlx_benchmarks.converters.bench_serve import BenchServeConverter
+from mlx_benchmarks.converters.bigcodebench import BigCodeBenchConverter
 from mlx_benchmarks.converters.coding_replay import CodingReplayConverter
 from mlx_benchmarks.converters.dense_layout import DenseLayoutConverter
 from mlx_benchmarks.converters.evalscope import EvalScopeConverter
@@ -27,6 +28,7 @@ __all__ = [
     "AgenticConverter",
     "AgenticPartialConverter",
     "BenchServeConverter",
+    "BigCodeBenchConverter",
     "CodingReplayConverter",
     "Converter",
     "ConverterContext",
@@ -62,6 +64,7 @@ def get_converter(kind: str) -> Converter:
         "agentic": AgenticConverter,
         "agentic-partial": AgenticPartialConverter,
         "bench-serve": BenchServeConverter,
+        "bigcodebench": BigCodeBenchConverter,
         "coding-replay": CodingReplayConverter,
         "dense-layout": DenseLayoutConverter,
         "evalscope": EvalScopeConverter,

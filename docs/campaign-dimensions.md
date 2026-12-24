@@ -38,8 +38,8 @@ normalized with nulls for all new columns, so every file has the same schema.
   utilization; PLE bytes; accelerator/system/SoC/component power; energy per
   token; tokens per watt; temperature; GPU/CPU clocks; throttling; fan.
 - **quality:** benchmark/version/subset/sample count; score; standard error and confidence interval; judge model; contamination note.
-  For `--kind harbor` the converter fills sample count, score, standard error
-  (clustered by task) and a 95% Wilson interval that counts tasks, not attempts.
+  For `--kind bigcodebench` and `--kind harbor` the converter fills sample
+  count, score, standard error (clustered by task) and a 95% Wilson interval that counts tasks, not attempts.
 - **provenance:** UTC timestamp; run ID; config name/SHA; operator/agent; raw output path; schema version.
 - **cost:** kWh and local electricity cost per million output tokens; median rental and API cost per million.
 

@@ -29,6 +29,11 @@ def agentic_sample() -> dict[str, Any]:
 
 
 @pytest.fixture
+def bigcodebench_sample() -> dict[str, Any]:
+    return json.loads((FIXTURES / "bigcodebench_eval_results_sample.json").read_text())
+
+
+@pytest.fixture
 def promptfoo_sample() -> dict[str, Any]:
     return json.loads((FIXTURES / "promptfoo_sample.json").read_text())
 
