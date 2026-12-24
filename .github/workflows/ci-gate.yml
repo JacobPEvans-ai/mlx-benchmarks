@@ -22,6 +22,7 @@
 #                         against a local synthetic Hub registry.
 #   task-check         -> lints the Harbor tasks in `tasks/`; the reference
 #                         solution must earn reward 1 and an idle agent 0.
+#                         One job per area and agent keeps each under 10 minutes.
 #
 # To add a STANDARD check, prefer enabling a toggle on the org `_ci-gate.yml`
 # call below. Add a bespoke job only when the org gate genuinely cannot cover it,
@@ -55,6 +56,7 @@ jobs:
       publisher: ${{ steps.filter.outputs.publisher }}
       space: ${{ steps.filter.outputs.space }}
       tasks: ${{ steps.filter.outputs.tasks }}
+      task_areas: ${{ steps.areas.outputs.list }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4
@@ -80,6 +82,9 @@ jobs:
             tasks:
               - 'tasks/**'
               - '.github/workflows/ci-gate.yml'
+      - name: List task areas
+        id: areas
+        run: echo "list=$(find tasks -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort | jq -Rnc '[inputs]')" >> "$GITHUB_OUTPUT"
 
   # ============================================================================
   # STANDARD CHECKS — delegated to the org orchestrator. This covers ruff
@@ -197,31 +202,39 @@ jobs:
         run: .venv-install/bin/python scripts/dry_run_publish_smoke.py
 
   task-check:
-    name: Task Check
+    name: Task Check (${{ matrix.area }}, ${{ matrix.agent }})
     needs: changes
     if: needs.changes.outputs.tasks == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        area: ${{ fromJSON(needs.changes.outputs.task_areas) }}
+        agent: [oracle, nop]
+        include:
+          - agent: oracle
+            reward: 1
+          - agent: nop
+            reward: 0
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Set up uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: false
-      - name: Lint and prove every task
+      - name: Lint and prove every task of the area
+        env:
+          AREA: tasks/${{ matrix.area }}
+          AGENT: ${{ matrix.agent }}
+          REWARD: ${{ matrix.reward }}
         run: |
           # renovate: datasource=pypi depName=harbor
           HARBOR_VERSION="0.28.0"
           harbor() { uvx --python 3.13 --from "harbor==$HARBOR_VERSION" harbor "$@"; }
-          harbor lint tasks/*/*/
-          for area in tasks/*/; do
-            name=$(basename "$area")
-            for arm in oracle:1 nop:0; do
-              job="$name-${arm%:*}"
-              harbor run --yes --path "$area" --agent "${arm%:*}" --n-concurrent 4 --jobs-dir "$RUNNER_TEMP/jobs" --job-name "$job"
-              jq -e --argjson reward "${arm#*:}" --argjson tasks "$(find "$area" -name task.toml | wc -l)" \
-                '.stats | .n_errored_trials == 0 and .n_completed_trials == $tasks
-                  and ([.evals[].reward_stats.reward // {} | to_entries[] | select((.key | tonumber) == $reward) | .value[]] | length) == $tasks' \
-                "$RUNNER_TEMP/jobs/$job/result.json"
-            done
-          done
+          harbor lint "$AREA"/*/
+          harbor run --yes --path "$AREA" --agent "$AGENT" --n-concurrent 4 --jobs-dir "$RUNNER_TEMP/jobs" --job-name "$AGENT"
+          jq -e --argjson reward "$REWARD" --argjson tasks "$(find "$AREA" -name task.toml | wc -l)" \
+            '.stats | .n_errored_trials == 0 and .n_completed_trials == $tasks
+              and ([.evals[].reward_stats.reward // {} | to_entries[] | select((.key | tonumber) == $reward) | .value[]] | length) == $tasks' \
+            "$RUNNER_TEMP/jobs/$AGENT/result.json"
