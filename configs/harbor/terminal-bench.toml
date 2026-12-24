@@ -33,20 +33,17 @@ n_concurrent = 4
 #   $K              [matrix].n_samples — trials per task
 #   $RUN_NAME       --job-name; Harbor writes jobs/$RUN_NAME/ as the job directory
 #
-# Agent: terminus-2. The public Terminal-Bench leaderboard currently shows vendor
-# agents only (its display-names.json lists claude-code, codex, mini-swe-agent,
-# muse-code, grok-build — no neutral default), so this runbook uses terminus-2,
-# Harbor's built-in neutral LLM agent, which appears in `harbor run --agent`
-# choices and was the `--agent` of the older Terminal-Bench README. Changing the
-# agent makes arms incomparable; record the agent tag in the envelope (the
-# converter publishes agent name + version from each trial's agent_info).
+# Agent: mini-swe-agent, the neutral agent behind the published Terminal-Bench 4.1
+# scores (https://www.vals.ai/benchmarks/terminal-bench-4-1). Changing the agent
+# makes arms incomparable; the converter publishes agent name and version from each
+# trial's agent_info.
 #
 # The endpoint must serve $MODEL. If it needs no API key, point
 # --api-key-name at an env var holding any non-empty value.
 command = """
 harbor run \
   --dataset terminal-bench/terminal-bench@4.1.0 \
-  --agent terminus-2 \
+  --agent mini-swe-agent \
   --model $MODEL \
   --base-url $BASE_URL \
   --api-format openai_chat_completions \
@@ -63,7 +60,7 @@ harbor run \
 command = """
 harbor run \
   --dataset terminal-bench/terminal-bench@4.1.0 \
-  --agent terminus-2 \
+  --agent mini-swe-agent \
   --model $MODEL \
   --base-url $BASE_URL \
   --api-format openai_chat_completions \
