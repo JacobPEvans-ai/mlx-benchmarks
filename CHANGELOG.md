@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.86.0](https://github.com/JacobPEvans-ai/mlx-benchmarks/compare/v0.85.0...v0.86.0) (2026-12-24)
+
+
+### Features
+
+* **tasks:** add Python agent tasks in Harbor format ([#580](https://github.com/JacobPEvans-ai/mlx-benchmarks/issues/580)) ([e7d881d](https://github.com/JacobPEvans-ai/mlx-benchmarks/commit/e7d881def41d14004e19f933c6949711da834333))
+
 ## [0.85.0](https://github.com/JacobPEvans-ai/mlx-benchmarks/compare/v0.84.3...v0.85.0) (2026-12-24)
 
 
