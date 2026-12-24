@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.85.0](https://github.com/JacobPEvans-ai/mlx-benchmarks/compare/v0.84.3...v0.85.0) (2026-12-24)
+
+
+### Features
+
+* **converters:** publish Harbor job results ([#578](https://github.com/JacobPEvans-ai/mlx-benchmarks/issues/578)) ([c0f3826](https://github.com/JacobPEvans-ai/mlx-benchmarks/commit/c0f3826ca46f9f5ae5faa57c3656efee9b0889e2))
+
 ## [0.84.3](https://github.com/JacobPEvans-ai/mlx-benchmarks/compare/v0.84.2...v0.84.3) (2026-12-22)
 
 
