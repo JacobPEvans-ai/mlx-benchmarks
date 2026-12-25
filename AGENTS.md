@@ -16,7 +16,10 @@ These rules beat every other rule in this repository, the required suites includ
    which decision each result would change. No expectation or no decision means no run. Stop as soon as the
    decision is clear: good enough is plenty.
 2. **Never run a saturated test.** When you expect most models at 90% or higher, the test separates nothing. A test is
-   also useless when the gap you expect is smaller than its number of tasks can prove.
+   also useless when the gap you expect is smaller than its number of tasks can prove. When you compare models, give
+   each one its best chance: highest reasoning level, no thinking limit, the maker's sampling values, the largest
+   output the server allows, and a time limit that never decides the result. Set all of it in the request, never as a
+   default of a server that others use.
 3. **Public benchmarks don't decide.** Model makers have the same tasks and can tune for them. Use published scores to
    pick candidates. Don't spend hours of machine time on repeating them.
 4. **Our own tasks decide.** Build them from the work we do most often, in the share in which we do it. Take real merged
