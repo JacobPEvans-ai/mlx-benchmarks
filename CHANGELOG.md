@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.92.0](https://github.com/JacobPEvans-ai/mlx-benchmarks/compare/v0.91.0...v0.92.0) (2026-12-25)
+
+
+### Features
+
+* give every model its best chance in a comparison ([#602](https://github.com/JacobPEvans-ai/mlx-benchmarks/issues/602)) ([f0548ee](https://github.com/JacobPEvans-ai/mlx-benchmarks/commit/f0548ee62df82ebb6b3df2158214995b7bf6feb0))
+
 ## [0.91.0](https://github.com/JacobPEvans-ai/mlx-benchmarks/compare/v0.90.0...v0.91.0) (2026-12-24)
 
 
