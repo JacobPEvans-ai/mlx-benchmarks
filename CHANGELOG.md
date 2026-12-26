@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.93.0](https://github.com/JacobPEvans-ai/mlx-benchmarks/compare/v0.92.0...v0.93.0) (2026-12-26)
+
+
+### Features
+
+* **nix:** take the release from the shared pins ([#604](https://github.com/JacobPEvans-ai/mlx-benchmarks/issues/604)) ([324469a](https://github.com/JacobPEvans-ai/mlx-benchmarks/commit/324469a2e6f3b832168d94fb1db31a605dbcb1e5))
+
 ## [0.92.0](https://github.com/JacobPEvans-ai/mlx-benchmarks/compare/v0.91.0...v0.92.0) (2026-12-25)
 
 
