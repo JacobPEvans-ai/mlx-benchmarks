@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.94.0](https://github.com/JacobPEvans-ai/mlx-benchmarks/compare/v0.93.0...v0.94.0) (2026-12-27)
+
+
+### Features
+
+* **results:** add DeepSeek V4.1 Flash runs and Qwen4 BigCodeBench ([#606](https://github.com/JacobPEvans-ai/mlx-benchmarks/issues/606)) ([b7dc849](https://github.com/JacobPEvans-ai/mlx-benchmarks/commit/b7dc849e352ce12d16f61fa35a418430d1942d20))
+
 ## [0.93.0](https://github.com/JacobPEvans-ai/mlx-benchmarks/compare/v0.92.0...v0.93.0) (2026-12-26)
 
 
