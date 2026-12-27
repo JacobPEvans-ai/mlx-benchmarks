@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.95.0](https://github.com/JacobPEvans-ai/mlx-benchmarks/compare/v0.94.0...v0.95.0) (2026-12-27)
+
+
+### Features
+
+* **index:** list the DeepSeek V4.1 Flash runs and Qwen4 BigCodeBench ([#608](https://github.com/JacobPEvans-ai/mlx-benchmarks/issues/608)) ([ca084f3](https://github.com/JacobPEvans-ai/mlx-benchmarks/commit/ca084f3fdfe0053f2b17ef9a44f5c580cf6ba5c0))
+* **index:** list the four Muse Glimmer 1.5 runs ([#611](https://github.com/JacobPEvans-ai/mlx-benchmarks/issues/611)) ([7c767d1](https://github.com/JacobPEvans-ai/mlx-benchmarks/commit/7c767d1fcef13bd5269d122b4b9b4f28709af83a))
+* **results:** add four Muse Glimmer 1.5 runs ([#609](https://github.com/JacobPEvans-ai/mlx-benchmarks/issues/609)) ([f6e5f1e](https://github.com/JacobPEvans-ai/mlx-benchmarks/commit/f6e5f1eea96ed91f91fa3162cb91dce854ea365b))
+
 ## [0.94.0](https://github.com/JacobPEvans-ai/mlx-benchmarks/compare/v0.93.0...v0.94.0) (2026-12-27)
 
 
