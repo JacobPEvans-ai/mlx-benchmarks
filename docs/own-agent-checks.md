@@ -41,3 +41,9 @@ are valid.
 
 One run each, so the differences rank nothing. On five private coding tasks from our own merged changes, 7 of 10
 DeepSeek runs passed all hidden tests.
+
+## Muse Glimmer 1.5 IQ3_S on an RTX 4080 SUPER 16GB (2026-12-24)
+
+Read back from the dataset. 40 of 40 tool calls are valid. `nvats/codeskills-bench` gives 22 of 23 solved in the first
+attempt, which is the score, and 22 of 23 in the second. BigCodeBench-Hard, first 30 tasks, gives 13 of 29 scored tasks
+in one run.
