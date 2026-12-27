@@ -1,0 +1,683 @@
+{
+  "campaign_dimensions": {
+    "hardware": {
+      "host_ram_limit_gib": 256.0,
+      "machine": "2x Apple M4 Max 128GB (Thunderbolt RDMA)",
+      "power_mode": "high",
+      "power_source": "ac"
+    },
+    "quality": {
+      "confidence_interval_high": 0.6556926202943085,
+      "confidence_interval_low": 0.3138581933079522,
+      "contamination_note": "Tasks and reference solutions public since June 2024. Model released 2026-12-14; its card states no knowledge cutoff, so the tasks count as possibly seen.",
+      "sample_count": 29,
+      "score": 0.4827586206896552,
+      "standard_error": 0.09279245191499011
+    },
+    "resource": {
+      "energy_j_per_output_token": null,
+      "power_avg_w": null,
+      "power_max_w": null,
+      "tokens_per_second_per_watt": null
+    },
+    "run": {
+      "allocated_context_tokens": 400000,
+      "cache_workload": "none",
+      "gpu_memory_utilization": null,
+      "kv_offload_backend": "none",
+      "kv_offload_cpu_gib": 0.0,
+      "kv_offload_disk_gib": 0.0,
+      "kv_pool_tokens": null,
+      "llamacpp_cache_ram_mib": null,
+      "max_num_batched_tokens": null,
+      "prefix_cache": true,
+      "weight_cpu_offload_gib": 0.0
+    },
+    "software": {
+      "backend": "Metal",
+      "engine": "oMLX",
+      "engine_build": null,
+      "engine_is_latest_stable": true,
+      "engine_latest_stable_at_run": "v0.8.9",
+      "engine_release_date": "2026-12-23",
+      "engine_version": "0.8.9",
+      "kernel": "27.3.0",
+      "macos_version": "27.3.1",
+      "operating_system": "macOS"
+    }
+  },
+  "concurrency": 4,
+  "dimension_null_reasons": {
+    "resource.energy_j_per_output_token": "METRICS_URL_UNSET",
+    "resource.power_avg_w": "METRICS_URL_UNSET",
+    "resource.power_max_w": "METRICS_URL_UNSET",
+    "resource.tokens_per_second_per_watt": "METRICS_URL_UNSET",
+    "run.gpu_memory_utilization": "NOT_APPLICABLE_ENGINE",
+    "run.kv_pool_tokens": "NOT_APPLICABLE_ENGINE",
+    "run.llamacpp_cache_ram_mib": "NOT_APPLICABLE_ENGINE",
+    "run.max_num_batched_tokens": "NOT_APPLICABLE_ENGINE",
+    "software.engine_build": "not_applicable"
+  },
+  "env_class": "under-load",
+  "errors": [],
+  "git_sha": "5a7a798",
+  "model": "mlx-community/DeepSeek-V4.1-Flash-1214-oQ2e-mtp",
+  "model_revision": "5dc96fd188cd883f89df1ee9579cf72af67c58ea",
+  "results": [
+    {
+      "metric": "pass_at_1",
+      "name": "bigcodebench",
+      "tags": {
+        "engine_stack": "oMLX 0.8.9, MLX 0.33.0, local patches (CED tail skip, shared prefill step of 3 rows at 8192, trie search of mlx-lm PR 2149, cache limit 4.5M tokens), draft head off, tensor split over Thunderbolt RDMA, GPU limit 102400 MiB on both, context limit 400,000",
+        "excluded_tasks": "101,590",
+        "max_new_tokens": "122880",
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "scorer": "bigcode/bigcodebench-evaluator@8653fc7f5e4f8c268d84e24d48f3548648a267d0",
+        "split": "complete",
+        "subset": "hard",
+        "task": "BigCodeBench/100",
+        "task_range": "first 30 tasks of the hard set, 29 scored",
+        "temperature": "1.0",
+        "top_p": "0.95"
+      },
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "metric": "pass_at_1",
+      "name": "bigcodebench",
+      "tags": {
+        "engine_stack": "oMLX 0.8.9, MLX 0.33.0, local patches (CED tail skip, shared prefill step of 3 rows at 8192, trie search of mlx-lm PR 2149, cache limit 4.5M tokens), draft head off, tensor split over Thunderbolt RDMA, GPU limit 102400 MiB on both, context limit 400,000",
+        "excluded_tasks": "101,590",
+        "max_new_tokens": "122880",
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "scorer": "bigcode/bigcodebench-evaluator@8653fc7f5e4f8c268d84e24d48f3548648a267d0",
+        "split": "complete",
+        "subset": "hard",
+        "task": "BigCodeBench/108",
+        "task_range": "first 30 tasks of the hard set, 29 scored",
+        "temperature": "1.0",
+        "top_p": "0.95"
+      },
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "metric": "pass_at_1",
+      "name": "bigcodebench",
+      "tags": {
+        "engine_stack": "oMLX 0.8.9, MLX 0.33.0, local patches (CED tail skip, shared prefill step of 3 rows at 8192, trie search of mlx-lm PR 2149, cache limit 4.5M tokens), draft head off, tensor split over Thunderbolt RDMA, GPU limit 102400 MiB on both, context limit 400,000",
+        "excluded_tasks": "101,590",
+        "max_new_tokens": "122880",
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "scorer": "bigcode/bigcodebench-evaluator@8653fc7f5e4f8c268d84e24d48f3548648a267d0",
+        "split": "complete",
+        "subset": "hard",
+        "task": "BigCodeBench/120",
+        "task_range": "first 30 tasks of the hard set, 29 scored",
+        "temperature": "1.0",
+        "top_p": "0.95"
+      },
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "metric": "pass_at_1",
+      "name": "bigcodebench",
+      "tags": {
+        "engine_stack": "oMLX 0.8.9, MLX 0.33.0, local patches (CED tail skip, shared prefill step of 3 rows at 8192, trie search of mlx-lm PR 2149, cache limit 4.5M tokens), draft head off, tensor split over Thunderbolt RDMA, GPU limit 102400 MiB on both, context limit 400,000",
+        "excluded_tasks": "101,590",
+        "max_new_tokens": "122880",
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "scorer": "bigcode/bigcodebench-evaluator@8653fc7f5e4f8c268d84e24d48f3548648a267d0",
+        "split": "complete",
+        "subset": "hard",
+        "task": "BigCodeBench/123",
+        "task_range": "first 30 tasks of the hard set, 29 scored",
+        "temperature": "1.0",
+        "top_p": "0.95"
+      },
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "metric": "pass_at_1",
+      "name": "bigcodebench",
+      "tags": {
+        "engine_stack": "oMLX 0.8.9, MLX 0.33.0, local patches (CED tail skip, shared prefill step of 3 rows at 8192, trie search of mlx-lm PR 2149, cache limit 4.5M tokens), draft head off, tensor split over Thunderbolt RDMA, GPU limit 102400 MiB on both, context limit 400,000",
+        "excluded_tasks": "101,590",
+        "max_new_tokens": "122880",
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "scorer": "bigcode/bigcodebench-evaluator@8653fc7f5e4f8c268d84e24d48f3548648a267d0",
+        "split": "complete",
+        "subset": "hard",
+        "task": "BigCodeBench/124",
+        "task_range": "first 30 tasks of the hard set, 29 scored",
+        "temperature": "1.0",
+        "top_p": "0.95"
+      },
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "metric": "pass_at_1",
+      "name": "bigcodebench",
+      "tags": {
+        "engine_stack": "oMLX 0.8.9, MLX 0.33.0, local patches (CED tail skip, shared prefill step of 3 rows at 8192, trie search of mlx-lm PR 2149, cache limit 4.5M tokens), draft head off, tensor split over Thunderbolt RDMA, GPU limit 102400 MiB on both, context limit 400,000",
+        "excluded_tasks": "101,590",
+        "max_new_tokens": "122880",
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "scorer": "bigcode/bigcodebench-evaluator@8653fc7f5e4f8c268d84e24d48f3548648a267d0",
+        "split": "complete",
+        "subset": "hard",
+        "task": "BigCodeBench/129",
+        "task_range": "first 30 tasks of the hard set, 29 scored",
+        "temperature": "1.0",
+        "top_p": "0.95"
+      },
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "metric": "pass_at_1",
+      "name": "bigcodebench",
+      "tags": {
+        "engine_stack": "oMLX 0.8.9, MLX 0.33.0, local patches (CED tail skip, shared prefill step of 3 rows at 8192, trie search of mlx-lm PR 2149, cache limit 4.5M tokens), draft head off, tensor split over Thunderbolt RDMA, GPU limit 102400 MiB on both, context limit 400,000",
+        "excluded_tasks": "101,590",
+        "max_new_tokens": "122880",
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "scorer": "bigcode/bigcodebench-evaluator@8653fc7f5e4f8c268d84e24d48f3548648a267d0",
+        "split": "complete",
+        "subset": "hard",
+        "task": "BigCodeBench/13",
+        "task_range": "first 30 tasks of the hard set, 29 scored",
+        "temperature": "1.0",
+        "top_p": "0.95"
+      },
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "metric": "pass_at_1",
+      "name": "bigcodebench",
+      "tags": {
+        "engine_stack": "oMLX 0.8.9, MLX 0.33.0, local patches (CED tail skip, shared prefill step of 3 rows at 8192, trie search of mlx-lm PR 2149, cache limit 4.5M tokens), draft head off, tensor split over Thunderbolt RDMA, GPU limit 102400 MiB on both, context limit 400,000",
+        "excluded_tasks": "101,590",
+        "max_new_tokens": "122880",
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "scorer": "bigcode/bigcodebench-evaluator@8653fc7f5e4f8c268d84e24d48f3548648a267d0",
+        "split": "complete",
+        "subset": "hard",
+        "task": "BigCodeBench/139",
+        "task_range": "first 30 tasks of the hard set, 29 scored",
+        "temperature": "1.0",
+        "top_p": "0.95"
+      },
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "metric": "pass_at_1",
+      "name": "bigcodebench",
+      "tags": {
+        "engine_stack": "oMLX 0.8.9, MLX 0.33.0, local patches (CED tail skip, shared prefill step of 3 rows at 8192, trie search of mlx-lm PR 2149, cache limit 4.5M tokens), draft head off, tensor split over Thunderbolt RDMA, GPU limit 102400 MiB on both, context limit 400,000",
+        "excluded_tasks": "101,590",
+        "max_new_tokens": "122880",
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "scorer": "bigcode/bigcodebench-evaluator@8653fc7f5e4f8c268d84e24d48f3548648a267d0",
+        "split": "complete",
+        "subset": "hard",
+        "task": "BigCodeBench/147",
+        "task_range": "first 30 tasks of the hard set, 29 scored",
+        "temperature": "1.0",
+        "top_p": "0.95"
+      },
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "metric": "pass_at_1",
+      "name": "bigcodebench",
+      "tags": {
+        "engine_stack": "oMLX 0.8.9, MLX 0.33.0, local patches (CED tail skip, shared prefill step of 3 rows at 8192, trie search of mlx-lm PR 2149, cache limit 4.5M tokens), draft head off, tensor split over Thunderbolt RDMA, GPU limit 102400 MiB on both, context limit 400,000",
+        "excluded_tasks": "101,590",
+        "max_new_tokens": "122880",
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "scorer": "bigcode/bigcodebench-evaluator@8653fc7f5e4f8c268d84e24d48f3548648a267d0",
+        "split": "complete",
+        "subset": "hard",
+        "task": "BigCodeBench/15",
+        "task_range": "first 30 tasks of the hard set, 29 scored",
+        "temperature": "1.0",
+        "top_p": "0.95"
+      },
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "metric": "pass_at_1",
+      "name": "bigcodebench",
+      "tags": {
+        "engine_stack": "oMLX 0.8.9, MLX 0.33.0, local patches (CED tail skip, shared prefill step of 3 rows at 8192, trie search of mlx-lm PR 2149, cache limit 4.5M tokens), draft head off, tensor split over Thunderbolt RDMA, GPU limit 102400 MiB on both, context limit 400,000",
+        "excluded_tasks": "101,590",
+        "max_new_tokens": "122880",
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "scorer": "bigcode/bigcodebench-evaluator@8653fc7f5e4f8c268d84e24d48f3548648a267d0",
+        "split": "complete",
+        "subset": "hard",
+        "task": "BigCodeBench/161",
+        "task_range": "first 30 tasks of the hard set, 29 scored",
+        "temperature": "1.0",
+        "top_p": "0.95"
+      },
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "metric": "pass_at_1",
+      "name": "bigcodebench",
+      "tags": {
+        "engine_stack": "oMLX 0.8.9, MLX 0.33.0, local patches (CED tail skip, shared prefill step of 3 rows at 8192, trie search of mlx-lm PR 2149, cache limit 4.5M tokens), draft head off, tensor split over Thunderbolt RDMA, GPU limit 102400 MiB on both, context limit 400,000",
+        "excluded_tasks": "101,590",
+        "max_new_tokens": "122880",
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "scorer": "bigcode/bigcodebench-evaluator@8653fc7f5e4f8c268d84e24d48f3548648a267d0",
+        "split": "complete",
+        "subset": "hard",
+        "task": "BigCodeBench/162",
+        "task_range": "first 30 tasks of the hard set, 29 scored",
+        "temperature": "1.0",
+        "top_p": "0.95"
+      },
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "metric": "pass_at_1",
+      "name": "bigcodebench",
+      "tags": {
+        "engine_stack": "oMLX 0.8.9, MLX 0.33.0, local patches (CED tail skip, shared prefill step of 3 rows at 8192, trie search of mlx-lm PR 2149, cache limit 4.5M tokens), draft head off, tensor split over Thunderbolt RDMA, GPU limit 102400 MiB on both, context limit 400,000",
+        "excluded_tasks": "101,590",
+        "max_new_tokens": "122880",
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "scorer": "bigcode/bigcodebench-evaluator@8653fc7f5e4f8c268d84e24d48f3548648a267d0",
+        "split": "complete",
+        "subset": "hard",
+        "task": "BigCodeBench/17",
+        "task_range": "first 30 tasks of the hard set, 29 scored",
+        "temperature": "1.0",
+        "top_p": "0.95"
+      },
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "metric": "pass_at_1",
+      "name": "bigcodebench",
+      "tags": {
+        "engine_stack": "oMLX 0.8.9, MLX 0.33.0, local patches (CED tail skip, shared prefill step of 3 rows at 8192, trie search of mlx-lm PR 2149, cache limit 4.5M tokens), draft head off, tensor split over Thunderbolt RDMA, GPU limit 102400 MiB on both, context limit 400,000",
+        "excluded_tasks": "101,590",
+        "max_new_tokens": "122880",
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "scorer": "bigcode/bigcodebench-evaluator@8653fc7f5e4f8c268d84e24d48f3548648a267d0",
+        "split": "complete",
+        "subset": "hard",
+        "task": "BigCodeBench/177",
+        "task_range": "first 30 tasks of the hard set, 29 scored",
+        "temperature": "1.0",
+        "top_p": "0.95"
+      },
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "metric": "pass_at_1",
+      "name": "bigcodebench",
+      "tags": {
+        "engine_stack": "oMLX 0.8.9, MLX 0.33.0, local patches (CED tail skip, shared prefill step of 3 rows at 8192, trie search of mlx-lm PR 2149, cache limit 4.5M tokens), draft head off, tensor split over Thunderbolt RDMA, GPU limit 102400 MiB on both, context limit 400,000",
+        "excluded_tasks": "101,590",
+        "max_new_tokens": "122880",
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "scorer": "bigcode/bigcodebench-evaluator@8653fc7f5e4f8c268d84e24d48f3548648a267d0",
+        "split": "complete",
+        "subset": "hard",
+        "task": "BigCodeBench/184",
+        "task_range": "first 30 tasks of the hard set, 29 scored",
+        "temperature": "1.0",
+        "top_p": "0.95"
+      },
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "metric": "pass_at_1",
+      "name": "bigcodebench",
+      "tags": {
+        "engine_stack": "oMLX 0.8.9, MLX 0.33.0, local patches (CED tail skip, shared prefill step of 3 rows at 8192, trie search of mlx-lm PR 2149, cache limit 4.5M tokens), draft head off, tensor split over Thunderbolt RDMA, GPU limit 102400 MiB on both, context limit 400,000",
+        "excluded_tasks": "101,590",
+        "max_new_tokens": "122880",
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "scorer": "bigcode/bigcodebench-evaluator@8653fc7f5e4f8c268d84e24d48f3548648a267d0",
+        "split": "complete",
+        "subset": "hard",
+        "task": "BigCodeBench/187",
+        "task_range": "first 30 tasks of the hard set, 29 scored",
+        "temperature": "1.0",
+        "top_p": "0.95"
+      },
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "metric": "pass_at_1",
+      "name": "bigcodebench",
+      "tags": {
+        "engine_stack": "oMLX 0.8.9, MLX 0.33.0, local patches (CED tail skip, shared prefill step of 3 rows at 8192, trie search of mlx-lm PR 2149, cache limit 4.5M tokens), draft head off, tensor split over Thunderbolt RDMA, GPU limit 102400 MiB on both, context limit 400,000",
+        "excluded_tasks": "101,590",
+        "max_new_tokens": "122880",
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "scorer": "bigcode/bigcodebench-evaluator@8653fc7f5e4f8c268d84e24d48f3548648a267d0",
+        "split": "complete",
+        "subset": "hard",
+        "task": "BigCodeBench/19",
+        "task_range": "first 30 tasks of the hard set, 29 scored",
+        "temperature": "1.0",
+        "top_p": "0.95"
+      },
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "metric": "pass_at_1",
+      "name": "bigcodebench",
+      "tags": {
+        "engine_stack": "oMLX 0.8.9, MLX 0.33.0, local patches (CED tail skip, shared prefill step of 3 rows at 8192, trie search of mlx-lm PR 2149, cache limit 4.5M tokens), draft head off, tensor split over Thunderbolt RDMA, GPU limit 102400 MiB on both, context limit 400,000",
+        "excluded_tasks": "101,590",
+        "max_new_tokens": "122880",
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "scorer": "bigcode/bigcodebench-evaluator@8653fc7f5e4f8c268d84e24d48f3548648a267d0",
+        "split": "complete",
+        "subset": "hard",
+        "task": "BigCodeBench/199",
+        "task_range": "first 30 tasks of the hard set, 29 scored",
+        "temperature": "1.0",
+        "top_p": "0.95"
+      },
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "metric": "pass_at_1",
+      "name": "bigcodebench",
+      "tags": {
+        "engine_stack": "oMLX 0.8.9, MLX 0.33.0, local patches (CED tail skip, shared prefill step of 3 rows at 8192, trie search of mlx-lm PR 2149, cache limit 4.5M tokens), draft head off, tensor split over Thunderbolt RDMA, GPU limit 102400 MiB on both, context limit 400,000",
+        "excluded_tasks": "101,590",
+        "max_new_tokens": "122880",
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "scorer": "bigcode/bigcodebench-evaluator@8653fc7f5e4f8c268d84e24d48f3548648a267d0",
+        "split": "complete",
+        "subset": "hard",
+        "task": "BigCodeBench/208",
+        "task_range": "first 30 tasks of the hard set, 29 scored",
+        "temperature": "1.0",
+        "top_p": "0.95"
+      },
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "metric": "pass_at_1",
+      "name": "bigcodebench",
+      "tags": {
+        "engine_stack": "oMLX 0.8.9, MLX 0.33.0, local patches (CED tail skip, shared prefill step of 3 rows at 8192, trie search of mlx-lm PR 2149, cache limit 4.5M tokens), draft head off, tensor split over Thunderbolt RDMA, GPU limit 102400 MiB on both, context limit 400,000",
+        "excluded_tasks": "101,590",
+        "max_new_tokens": "122880",
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "scorer": "bigcode/bigcodebench-evaluator@8653fc7f5e4f8c268d84e24d48f3548648a267d0",
+        "split": "complete",
+        "subset": "hard",
+        "task": "BigCodeBench/211",
+        "task_range": "first 30 tasks of the hard set, 29 scored",
+        "temperature": "1.0",
+        "top_p": "0.95"
+      },
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "metric": "pass_at_1",
+      "name": "bigcodebench",
+      "tags": {
+        "engine_stack": "oMLX 0.8.9, MLX 0.33.0, local patches (CED tail skip, shared prefill step of 3 rows at 8192, trie search of mlx-lm PR 2149, cache limit 4.5M tokens), draft head off, tensor split over Thunderbolt RDMA, GPU limit 102400 MiB on both, context limit 400,000",
+        "excluded_tasks": "101,590",
+        "max_new_tokens": "122880",
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "scorer": "bigcode/bigcodebench-evaluator@8653fc7f5e4f8c268d84e24d48f3548648a267d0",
+        "split": "complete",
+        "subset": "hard",
+        "task": "BigCodeBench/214",
+        "task_range": "first 30 tasks of the hard set, 29 scored",
+        "temperature": "1.0",
+        "top_p": "0.95"
+      },
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "metric": "pass_at_1",
+      "name": "bigcodebench",
+      "tags": {
+        "engine_stack": "oMLX 0.8.9, MLX 0.33.0, local patches (CED tail skip, shared prefill step of 3 rows at 8192, trie search of mlx-lm PR 2149, cache limit 4.5M tokens), draft head off, tensor split over Thunderbolt RDMA, GPU limit 102400 MiB on both, context limit 400,000",
+        "excluded_tasks": "101,590",
+        "max_new_tokens": "122880",
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "scorer": "bigcode/bigcodebench-evaluator@8653fc7f5e4f8c268d84e24d48f3548648a267d0",
+        "split": "complete",
+        "subset": "hard",
+        "task": "BigCodeBench/227",
+        "task_range": "first 30 tasks of the hard set, 29 scored",
+        "temperature": "1.0",
+        "top_p": "0.95"
+      },
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "metric": "pass_at_1",
+      "name": "bigcodebench",
+      "tags": {
+        "engine_stack": "oMLX 0.8.9, MLX 0.33.0, local patches (CED tail skip, shared prefill step of 3 rows at 8192, trie search of mlx-lm PR 2149, cache limit 4.5M tokens), draft head off, tensor split over Thunderbolt RDMA, GPU limit 102400 MiB on both, context limit 400,000",
+        "excluded_tasks": "101,590",
+        "max_new_tokens": "122880",
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "scorer": "bigcode/bigcodebench-evaluator@8653fc7f5e4f8c268d84e24d48f3548648a267d0",
+        "split": "complete",
+        "subset": "hard",
+        "task": "BigCodeBench/34",
+        "task_range": "first 30 tasks of the hard set, 29 scored",
+        "temperature": "1.0",
+        "top_p": "0.95"
+      },
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "metric": "pass_at_1",
+      "name": "bigcodebench",
+      "tags": {
+        "engine_stack": "oMLX 0.8.9, MLX 0.33.0, local patches (CED tail skip, shared prefill step of 3 rows at 8192, trie search of mlx-lm PR 2149, cache limit 4.5M tokens), draft head off, tensor split over Thunderbolt RDMA, GPU limit 102400 MiB on both, context limit 400,000",
+        "excluded_tasks": "101,590",
+        "max_new_tokens": "122880",
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "scorer": "bigcode/bigcodebench-evaluator@8653fc7f5e4f8c268d84e24d48f3548648a267d0",
+        "split": "complete",
+        "subset": "hard",
+        "task": "BigCodeBench/37",
+        "task_range": "first 30 tasks of the hard set, 29 scored",
+        "temperature": "1.0",
+        "top_p": "0.95"
+      },
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "metric": "pass_at_1",
+      "name": "bigcodebench",
+      "tags": {
+        "engine_stack": "oMLX 0.8.9, MLX 0.33.0, local patches (CED tail skip, shared prefill step of 3 rows at 8192, trie search of mlx-lm PR 2149, cache limit 4.5M tokens), draft head off, tensor split over Thunderbolt RDMA, GPU limit 102400 MiB on both, context limit 400,000",
+        "excluded_tasks": "101,590",
+        "max_new_tokens": "122880",
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "scorer": "bigcode/bigcodebench-evaluator@8653fc7f5e4f8c268d84e24d48f3548648a267d0",
+        "split": "complete",
+        "subset": "hard",
+        "task": "BigCodeBench/82",
+        "task_range": "first 30 tasks of the hard set, 29 scored",
+        "temperature": "1.0",
+        "top_p": "0.95"
+      },
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "metric": "pass_at_1",
+      "name": "bigcodebench",
+      "tags": {
+        "engine_stack": "oMLX 0.8.9, MLX 0.33.0, local patches (CED tail skip, shared prefill step of 3 rows at 8192, trie search of mlx-lm PR 2149, cache limit 4.5M tokens), draft head off, tensor split over Thunderbolt RDMA, GPU limit 102400 MiB on both, context limit 400,000",
+        "excluded_tasks": "101,590",
+        "max_new_tokens": "122880",
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "scorer": "bigcode/bigcodebench-evaluator@8653fc7f5e4f8c268d84e24d48f3548648a267d0",
+        "split": "complete",
+        "subset": "hard",
+        "task": "BigCodeBench/89",
+        "task_range": "first 30 tasks of the hard set, 29 scored",
+        "temperature": "1.0",
+        "top_p": "0.95"
+      },
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "metric": "pass_at_1",
+      "name": "bigcodebench",
+      "tags": {
+        "engine_stack": "oMLX 0.8.9, MLX 0.33.0, local patches (CED tail skip, shared prefill step of 3 rows at 8192, trie search of mlx-lm PR 2149, cache limit 4.5M tokens), draft head off, tensor split over Thunderbolt RDMA, GPU limit 102400 MiB on both, context limit 400,000",
+        "excluded_tasks": "101,590",
+        "max_new_tokens": "122880",
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "scorer": "bigcode/bigcodebench-evaluator@8653fc7f5e4f8c268d84e24d48f3548648a267d0",
+        "split": "complete",
+        "subset": "hard",
+        "task": "BigCodeBench/92",
+        "task_range": "first 30 tasks of the hard set, 29 scored",
+        "temperature": "1.0",
+        "top_p": "0.95"
+      },
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "metric": "pass_at_1",
+      "name": "bigcodebench",
+      "tags": {
+        "engine_stack": "oMLX 0.8.9, MLX 0.33.0, local patches (CED tail skip, shared prefill step of 3 rows at 8192, trie search of mlx-lm PR 2149, cache limit 4.5M tokens), draft head off, tensor split over Thunderbolt RDMA, GPU limit 102400 MiB on both, context limit 400,000",
+        "excluded_tasks": "101,590",
+        "max_new_tokens": "122880",
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "scorer": "bigcode/bigcodebench-evaluator@8653fc7f5e4f8c268d84e24d48f3548648a267d0",
+        "split": "complete",
+        "subset": "hard",
+        "task": "BigCodeBench/93",
+        "task_range": "first 30 tasks of the hard set, 29 scored",
+        "temperature": "1.0",
+        "top_p": "0.95"
+      },
+      "unit": "ratio",
+      "value": 0.0
+    },
+    {
+      "metric": "pass_at_1",
+      "name": "bigcodebench",
+      "tags": {
+        "engine_stack": "oMLX 0.8.9, MLX 0.33.0, local patches (CED tail skip, shared prefill step of 3 rows at 8192, trie search of mlx-lm PR 2149, cache limit 4.5M tokens), draft head off, tensor split over Thunderbolt RDMA, GPU limit 102400 MiB on both, context limit 400,000",
+        "excluded_tasks": "101,590",
+        "max_new_tokens": "122880",
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "scorer": "bigcode/bigcodebench-evaluator@8653fc7f5e4f8c268d84e24d48f3548648a267d0",
+        "split": "complete",
+        "subset": "hard",
+        "task": "BigCodeBench/99",
+        "task_range": "first 30 tasks of the hard set, 29 scored",
+        "temperature": "1.0",
+        "top_p": "0.95"
+      },
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "metric": "pass_rate",
+      "name": "bigcodebench",
+      "tags": {
+        "engine_stack": "oMLX 0.8.9, MLX 0.33.0, local patches (CED tail skip, shared prefill step of 3 rows at 8192, trie search of mlx-lm PR 2149, cache limit 4.5M tokens), draft head off, tensor split over Thunderbolt RDMA, GPU limit 102400 MiB on both, context limit 400,000",
+        "excluded_tasks": "101,590",
+        "max_new_tokens": "122880",
+        "measured_at": "backend-loopback",
+        "mtp": "off",
+        "scorer": "bigcode/bigcodebench-evaluator@8653fc7f5e4f8c268d84e24d48f3548648a267d0",
+        "split": "complete",
+        "subset": "hard",
+        "task_range": "first 30 tasks of the hard set, 29 scored",
+        "temperature": "1.0",
+        "top_p": "0.95"
+      },
+      "unit": "ratio",
+      "value": 0.4827586206896552
+    }
+  ],
+  "schema_version": "1",
+  "serving": {
+    "served_model": "mlx-community--DeepSeek-V4.1-Flash-1214-oQ2e-mtp",
+    "stack": "omlx"
+  },
+  "suite": "coding",
+  "system": {
+    "chip": "Apple M4 Max",
+    "kernel": "27.3.0",
+    "memory_gb": 256,
+    "mlx_version": "0.33.0",
+    "os": "macOS 27.3.1",
+    "python_version": "3.14.6"
+  },
+  "timestamp": "2026-12-24T17:30:39Z",
+  "trigger": "local"
+}
