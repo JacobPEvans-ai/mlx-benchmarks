@@ -27,3 +27,17 @@ first attempt is the score. One task failed only in the first attempt, another o
 
 Not run: `access-control`, because its tasks forbid internet access and Harbor cannot enforce that with Apple
 containers. No ready-made public set was found for Ansible, Cribl or Semaphore.
+
+## DeepSeek V4.1 Flash oQ2e on two Macs, oMLX 0.8.9 (2026-12-24 to 2026-12-26)
+
+One model split over two M4 Max 128GB Macs, draft head off, read back from the dataset. Total tokens per second on real
+code: 332 at 8K input and one request, 275 at four requests, 493 at 32K input and one request. 160 of 160 tool calls
+are valid.
+
+| Set | DeepSeek V4.1 Flash oQ2e | Qwen4-35B oQ6e-mtp, one Mac |
+| --- | --- | --- |
+| `nvats/codeskills-bench`, first attempt | 21 / 23 | 20 / 23 |
+| BigCodeBench-Hard, first 30 tasks, 29 scored | 14 / 29 | 13 / 29 |
+
+One run each, so the differences rank nothing. On five private coding tasks from our own merged changes, 7 of 10
+DeepSeek runs passed all hidden tests.
